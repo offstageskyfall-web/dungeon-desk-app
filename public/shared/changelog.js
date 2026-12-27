@@ -2,6 +2,14 @@
 // Mais recente primeiro. Cada item é uma frase curta sobre o que mudou.
 export const CHANGELOG = [
   {
+    version: '0.1.100',
+    date: '2026-12-27',
+    items: [
+      'Segurança: a base do app (Electron) foi atualizada da versão 33 para a 45, com as correções mais recentes do navegador embutido. Campanhas, fichas, preferências e o acesso ao Google Drive continuam como estavam.',
+      'O instalador ficou cerca de 30 MB maior por causa dessa atualização.'
+    ]
+  },
+  {
     version: '0.1.99',
     date: '2026-12-27',
     items: [

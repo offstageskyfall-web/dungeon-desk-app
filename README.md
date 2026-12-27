@@ -11,7 +11,7 @@ npm install
 npm start
 ```
 
-Se o `npm start` reclamar que o Electron não instalou corretamente (acontece em versões muito novas do Node), extraia o zip do cache manualmente — veja "Problemas conhecidos".
+O Electron é baixado na primeira vez que você roda `npm start`. Antes de gerar o instalador sem ter aberto o app, rode `npx install-electron --no`.
 
 ## Como funciona
 
@@ -69,9 +69,6 @@ O backup no Google Drive só funciona com uma credencial sua: veja `docs/google-
 
 ## Problemas conhecidos
 
-- **Electron não instala (Node 26)**: o download funciona, mas a extração para no meio. Solução:
-  extraia `%LOCALAPPDATA%\electron\Cache\...\electron-v33.*-win32-x64.zip` em `node_modules\electron\dist`
-  e crie `node_modules\electron\path.txt` contendo `electron.exe`.
 - Voz em malha funciona bem até ~8 pessoas; mais que isso exigiria um servidor de mídia (SFU).
 
 ## Licença e créditos
