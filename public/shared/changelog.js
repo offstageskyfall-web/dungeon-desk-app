@@ -6,7 +6,8 @@ export const CHANGELOG = [
     date: '2026-12-27',
     items: [
       'O Dungeon Desk agora tem o código aberto, com a licença GNU GPL versão 3. O endereço está em Configurações › Conteúdo, junto dos créditos.',
-      'Dados: o som de reserva, usado quando a rolagem 3D não aparece, agora é uma das gravações novas.'
+      'Dados: o som de reserva, usado quando a rolagem 3D não aparece, agora é uma das gravações novas.',
+      'Segurança: bibliotecas da conexão com os jogadores, do certificado e da atualização automática foram atualizadas para versões sem falhas conhecidas.'
     ]
   },
   {

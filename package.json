@@ -1,6 +1,6 @@
 {
   "name": "mesa-do-mestre",
-  "version": "0.1.98",
+  "version": "0.1.99",
   "description": "Dungeon Desk: gerenciador de campanhas e mesa virtual para mestres de RPG, compatível com a quinta edição",
   "main": "main.js",
   "scripts": {
@@ -49,10 +49,10 @@
     }
   },
   "dependencies": {
-    "electron-updater": "^6.3.9",
+    "electron-updater": "^6.8.11",
     "express": "^4.21.2",
     "selfsigned": "^2.4.1",
-    "socket.io": "^4.8.1",
+    "socket.io": "^4.8.4",
     "three": "^0.160.0"
   },
   "devDependencies": {
@@ -72,5 +72,10 @@
   "repository": {
     "type": "git",
     "url": "https://github.com/offstageskyfall-web/dungeon-desk-app.git"
+  },
+  "overrides": {
+    "electron-updater": {
+      "semver": "^7.8.6"
+    }
   }
 }
