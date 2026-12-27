@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>Dungeon Desk</title>
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="alternate icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/shared/style.css">
+  <link rel="stylesheet" href="/shared/sheet.css">
+  <link rel="stylesheet" href="gm.css">
+</head>
+<body>
+  <div class="gm-app">
+    <nav class="nav">
+      <div class="logo">
+        <span class="mark logo-img"><img src="/icon.svg" alt=""></span>
+        <span class="word">Dungeon Desk<small>Escudo do mestre 5e</small></span>
+        <button class="nav-toggle" id="navToggle" title="Recolher menu"><svg class="ic"><use href="/shared/icons.svg#i-panel-left-close"></use></svg></button>
+      </div>
+      <div class="camp-pick">
+        <select id="campSelect"></select>
+        <button class="btn icon" id="newCamp" title="Nova campanha"><svg class="ic sm"><use href="/shared/icons.svg#i-plus"></use></svg></button>
+      </div>
+      <div class="nav-links">
+      <div class="nav-group"><span class="lbl">Campanha</span></div>
+      <a data-view="dashboard" title="Painel"><svg class="ic"><use href="/shared/icons.svg#i-castle"></use></svg><span class="lbl">Painel</span></a>
+      <a data-view="notebook" title="Caderno da campanha: blocos de texto em camadas, links e quadro"><svg class="ic"><use href="/shared/icons.svg#i-notebook-pen"></use></svg><span class="lbl">Caderno</span></a>
+      <a data-view="characters" title="Personagens"><svg class="ic"><use href="/shared/icons.svg#i-shield"></use></svg><span class="lbl">Personagens</span></a>
+      <a data-view="npcs" title="NPCs"><svg class="ic"><use href="/shared/icons.svg#i-drama"></use></svg><span class="lbl">NPCs</span></a>
+      <a data-view="locations" title="Locais"><svg class="ic"><use href="/shared/icons.svg#i-map"></use></svg><span class="lbl">Locais</span></a>
+      <a data-view="books" title="Livros (PDF)"><svg class="ic"><use href="/shared/icons.svg#i-library"></use></svg><span class="lbl">Livros</span></a>
+      <a data-view="encounters" title="Encontros"><svg class="ic"><use href="/shared/icons.svg#i-swords"></use></svg><span class="lbl">Encontros</span></a>
+      <a data-view="scenes" title="Cenas guardadas da mesa virtual"><svg class="ic"><use href="/shared/icons.svg#i-clapperboard"></use></svg><span class="lbl">Cenas</span></a>
+      <div class="nav-group"><span class="lbl">Jogo</span></div>
+      <a data-view="table" title="Mesa Virtual"><svg class="ic"><use href="/shared/icons.svg#i-compass"></use></svg><span class="lbl">Mesa Virtual</span></a>
+      <a data-view="combat" title="Combate"><svg class="ic"><use href="/shared/icons.svg#i-sword"></use></svg><span class="lbl">Combate</span> <span id="combatBadge" class="badge" hidden></span></a>
+      <a data-view="sounds" title="Sons"><svg class="ic"><use href="/shared/icons.svg#i-music"></use></svg><span class="lbl">Sons</span></a>
+      <div class="nav-group"><span class="lbl">Consulta</span></div>
+      <a data-view="rules" title="Regras"><svg class="ic"><use href="/shared/icons.svg#i-scale"></use></svg><span class="lbl">Regras</span></a>
+      <a data-view="tables" title="Tabelas"><svg class="ic"><use href="/shared/icons.svg#i-table-2"></use></svg><span class="lbl">Tabelas</span></a>
+      <a data-view="convert" title="Conversor de unidades"><svg class="ic"><use href="/shared/icons.svg#i-arrow-left-right"></use></svg><span class="lbl">Conversor</span></a>
+      <div class="nav-group"><span class="lbl">Compêndio</span></div>
+      <a data-view="monsters" title="Bestiário"><svg class="ic"><use href="/shared/icons.svg#i-skull"></use></svg><span class="lbl">Bestiário</span></a>
+      <a data-view="spells" title="Magias"><svg class="ic"><use href="/shared/icons.svg#i-sparkles"></use></svg><span class="lbl">Magias</span></a>
+      <a data-view="items" title="Itens mágicos"><svg class="ic"><use href="/shared/icons.svg#i-gem"></use></svg><span class="lbl">Itens mágicos</span></a>
+      </div>
+      <div class="nav-voice" id="gmVoiceDock"><div id="gmVoice"></div></div>
+      <div class="sess-pill" id="sessPill" hidden title="Sessão em andamento (clique para abrir no Caderno)"></div>
+      <div class="nav-foot">
+        <button class="btn small icon" id="setBtn" title="Configurações (áudio, atalhos, novidades)"><svg class="ic sm"><use href="/shared/icons.svg#i-settings"></use></svg></button>
+        <button class="btn small icon focus-btn" id="focusBtn" data-focus-call title="Pedir atenção: avisa todos os jogadores, com som, para voltarem o foco à sessão (clique de novo para encerrar)"><svg class="ic sm"><use href="/shared/icons.svg#i-focus"></use></svg></button>
+        <button class="btn primary small" id="shareBtn" title="Convidar jogadores"><svg class="ic sm"><use href="/shared/icons.svg#i-link"></use></svg><span class="lbl">Convidar</span></button>      </div>
+    </nav>
+    <main id="main">
+      <header class="gm-top" hidden><div class="table-tools" id="tableTools" hidden></div><span class="spacer"></span></header>
+      <div id="view"></div>
+      <div id="tableView" class="table-view" hidden>
+        <div id="map" class="map-wrap">
+          <div class="map-hint"><span><b>Arrastar no vazio</b> selecionar</span><span><b>Arrastar c/ botão direito</b> mover mapa</span><span><b>Botão direito</b> menu</span><span><b>Shift+arrastar</b> medir</span><span><b>Duplo clique</b> ping</span></div>
+        </div>
+      </div>
+      <footer class="gm-music" id="gmMusic"></footer>
+    </main>
+    <aside id="right2" class="right-blocks right2"></aside>
+    <aside id="right" class="right-blocks"></aside>
+    <button type="button" class="right-tab" id="toggleRight"></button>
+    <button type="button" class="right-tab col2-tab" id="toggleCol2"></button>
+    <button type="button" class="right-tab col2-side" id="col2Side" hidden></button>
+  </div>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/shared/dice.js"></script>
+  <script src="/shared/rules.js"></script>
+  <script type="module" src="gm.js"></script>
+</body>
+</html>

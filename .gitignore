@@ -1,0 +1,9 @@
+node_modules/
+dist/
+dev-data/
+# baixado separadamente (Cloudflare, Apache 2.0) - veja o README
+bin/cloudflared.exe
+*.log
+.claude/
+# credencial do login do Google (backup no Drive) - criada no Google Cloud, veja docs/google-drive.md
+google-oauth.json

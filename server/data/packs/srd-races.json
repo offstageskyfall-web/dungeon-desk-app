@@ -1,0 +1,482 @@
+{
+ "meta": {
+  "id": "srd",
+  "name": "SRD 5.1",
+  "source": "SRD 5.1",
+  "license": "CC-BY-4.0"
+ },
+ "races": [
+  {
+   "id": "anao",
+   "name": "Anão",
+   "size": "Médio",
+   "speed": 7.5,
+   "asi": {
+    "con": 2
+   },
+   "languages": "Comum e Anão",
+   "summary": "Robustos, teimosos e resistentes, ligados à pedra, ao ofício e ao clã.",
+   "traits": [
+    {
+     "name": "Visão no Escuro",
+     "desc": "Enxerga na penumbra a até 18 m como se fosse luz plena, e no escuro como penumbra (sem cores)."
+    },
+    {
+     "name": "Resiliência Anã",
+     "desc": "Vantagem em testes de resistência contra veneno e resistência a dano de veneno."
+    },
+    {
+     "name": "Treinamento Anão em Combate",
+     "desc": "Proficiência com machado de batalha, machadinha, martelo leve e martelo de guerra."
+    },
+    {
+     "name": "Proficiência com Ferramentas",
+     "desc": "Proficiência com um tipo de ferramenta de artesão: ferreiro, cervejeiro ou pedreiro."
+    },
+    {
+     "name": "Especialização em Rochas",
+     "desc": "Em testes de Inteligência (História) sobre a origem de trabalhos em pedra, conta como proficiente e soma o dobro do bônus de proficiência."
+    },
+    {
+     "name": "Deslocamento Anão",
+     "desc": "Deslocamento de 7,5 m, que não é reduzido por usar armadura pesada."
+    }
+   ],
+   "subraces": [
+    {
+     "id": "anao-colina",
+     "name": "Anão da Colina",
+     "asi": {
+      "sab": 1
+     },
+     "hpPerLevel": 1,
+     "traits": [
+      {
+       "name": "Tenacidade Anã",
+       "desc": "Seu máximo de PV aumenta em 1, e aumenta mais 1 a cada nível."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "elfo",
+   "name": "Elfo",
+   "size": "Médio",
+   "speed": 9,
+   "asi": {
+    "des": 2
+   },
+   "languages": "Comum e Élfico",
+   "skills": [
+    "Percepção"
+   ],
+   "summary": "Graciosos e longevos, de sentidos aguçados e forte ligação com a magia e a natureza.",
+   "traits": [
+    {
+     "name": "Visão no Escuro",
+     "desc": "Enxerga na penumbra a até 18 m como luz plena, e no escuro como penumbra."
+    },
+    {
+     "name": "Sentidos Aguçados",
+     "desc": "Proficiência na perícia Percepção."
+    },
+    {
+     "name": "Ancestral Feérico",
+     "desc": "Vantagem em resistências contra ser enfeitiçado, e magia não pode colocá-lo para dormir."
+    },
+    {
+     "name": "Transe",
+     "desc": "Não dorme: medita em semiconsciência por 4 horas e recebe os benefícios de 8 horas de sono."
+    }
+   ],
+   "subraces": [
+    {
+     "id": "alto-elfo",
+     "name": "Alto Elfo",
+     "asi": {
+      "int": 1
+     },
+     "traits": [
+      {
+       "name": "Treinamento Élfico com Armas",
+       "desc": "Proficiência com espada longa, espada curta, arco curto e arco longo."
+      },
+      {
+       "name": "Truque",
+       "desc": "Conhece um truque da lista de mago à sua escolha; Inteligência é o atributo de conjuração dele."
+      },
+      {
+       "name": "Idioma Adicional",
+       "desc": "Fala, lê e escreve um idioma extra à sua escolha."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "halfling",
+   "name": "Halfling",
+   "size": "Pequeno",
+   "speed": 7.5,
+   "asi": {
+    "des": 2
+   },
+   "languages": "Comum e Halfling",
+   "summary": "Pequenos, alegres e práticos, valorizam conforto, comunidade e uma boa refeição.",
+   "traits": [
+    {
+     "name": "Sortudo",
+     "desc": "Ao tirar 1 no d20 numa jogada de ataque, teste de habilidade ou de resistência, pode rolar de novo e deve usar o novo resultado."
+    },
+    {
+     "name": "Bravura",
+     "desc": "Vantagem em testes de resistência contra ficar amedrontado."
+    },
+    {
+     "name": "Agilidade Halfling",
+     "desc": "Pode se mover pelo espaço de qualquer criatura de tamanho maior que o seu."
+    }
+   ],
+   "subraces": [
+    {
+     "id": "pes-leves",
+     "name": "Pés Leves",
+     "asi": {
+      "car": 1
+     },
+     "traits": [
+      {
+       "name": "Furtividade Natural",
+       "desc": "Pode tentar se esconder mesmo quando obscurecido apenas por uma criatura pelo menos um tamanho maior que você."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "humano",
+   "name": "Humano",
+   "size": "Médio",
+   "speed": 9,
+   "asi": {},
+   "languages": "Comum e um idioma à sua escolha",
+   "summary": "Ambiciosos e adaptáveis, presentes em todos os cantos do mundo.",
+   "traits": [
+    {
+     "name": "Versatilidade Humana",
+     "desc": "Humanos se adaptam a qualquer caminho; escolha a versão padrão ou a variante."
+    }
+   ],
+   "subraces": [
+    {
+     "id": "humano-padrao",
+     "name": "Humano (padrão)",
+     "asi": {
+      "for": 1,
+      "des": 1,
+      "con": 1,
+      "int": 1,
+      "sab": 1,
+      "car": 1
+     },
+     "traits": [
+      {
+       "name": "Aumento no Valor de Habilidade",
+       "desc": "Todos os seus atributos aumentam em 1."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "draconato",
+   "name": "Draconato",
+   "size": "Médio",
+   "speed": 9,
+   "asi": {
+    "for": 2,
+    "car": 1
+   },
+   "languages": "Comum e Dracônico",
+   "summary": "Descendentes orgulhosos de dragões, com escamas, sopro elemental e forte senso de honra.",
+   "traits": [
+    {
+     "name": "Ancestral Dracônico",
+     "desc": "Você descende de um tipo de dragão, que define o tipo de dano do seu sopro e da sua resistência."
+    },
+    {
+     "name": "Arma de Sopro",
+     "desc": "Com uma ação, exala energia na área do seu ancestral. Cada criatura faz resistência (CD 8 + mod. de Constituição + proficiência): 2d6 de dano, metade se passar. Aumenta para 3d6 no 6º nível, 4d6 no 11º e 5d6 no 16º. Uma vez por descanso curto ou longo."
+    },
+    {
+     "name": "Resistência a Dano",
+     "desc": "Resistência ao tipo de dano do seu ancestral dracônico."
+    }
+   ],
+   "subraces": [
+    {
+     "id": "draconato-azul",
+     "name": "Ancestral Azul",
+     "traits": [
+      {
+       "name": "Sopro Elétrico",
+       "desc": "Linha de 1,5 × 9 m, resistência de Destreza, dano elétrico; resistência a elétrico."
+      }
+     ]
+    },
+    {
+     "id": "draconato-branco",
+     "name": "Ancestral Branco",
+     "traits": [
+      {
+       "name": "Sopro Gélido",
+       "desc": "Cone de 4,5 m, resistência de Constituição, dano de frio; resistência a frio."
+      }
+     ]
+    },
+    {
+     "id": "draconato-bronze",
+     "name": "Ancestral Bronze",
+     "traits": [
+      {
+       "name": "Sopro Elétrico",
+       "desc": "Linha de 1,5 × 9 m, resistência de Destreza, dano elétrico; resistência a elétrico."
+      }
+     ]
+    },
+    {
+     "id": "draconato-cobre",
+     "name": "Ancestral Cobre",
+     "traits": [
+      {
+       "name": "Sopro Ácido",
+       "desc": "Linha de 1,5 × 9 m, resistência de Destreza, dano de ácido; resistência a ácido."
+      }
+     ]
+    },
+    {
+     "id": "draconato-latao",
+     "name": "Ancestral Latão",
+     "traits": [
+      {
+       "name": "Sopro Ígneo",
+       "desc": "Linha de 1,5 × 9 m, resistência de Destreza, dano de fogo; resistência a fogo."
+      }
+     ]
+    },
+    {
+     "id": "draconato-negro",
+     "name": "Ancestral Negro",
+     "traits": [
+      {
+       "name": "Sopro Ácido",
+       "desc": "Linha de 1,5 × 9 m, resistência de Destreza, dano de ácido; resistência a ácido."
+      }
+     ]
+    },
+    {
+     "id": "draconato-ouro",
+     "name": "Ancestral Ouro",
+     "traits": [
+      {
+       "name": "Sopro Ígneo",
+       "desc": "Cone de 4,5 m, resistência de Destreza, dano de fogo; resistência a fogo."
+      }
+     ]
+    },
+    {
+     "id": "draconato-prata",
+     "name": "Ancestral Prata",
+     "traits": [
+      {
+       "name": "Sopro Gélido",
+       "desc": "Cone de 4,5 m, resistência de Constituição, dano de frio; resistência a frio."
+      }
+     ]
+    },
+    {
+     "id": "draconato-verde",
+     "name": "Ancestral Verde",
+     "traits": [
+      {
+       "name": "Sopro Venenoso",
+       "desc": "Cone de 4,5 m, resistência de Constituição, dano de veneno; resistência a veneno."
+      }
+     ]
+    },
+    {
+     "id": "draconato-vermelho",
+     "name": "Ancestral Vermelho",
+     "traits": [
+      {
+       "name": "Sopro Ígneo",
+       "desc": "Cone de 4,5 m, resistência de Destreza, dano de fogo; resistência a fogo."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gnomo",
+   "name": "Gnomo",
+   "size": "Pequeno",
+   "speed": 7.5,
+   "asi": {
+    "int": 2
+   },
+   "languages": "Comum e Gnômico",
+   "summary": "Pequenos, curiosos e cheios de energia, adoram invenções, ilusões e boas piadas.",
+   "traits": [
+    {
+     "name": "Visão no Escuro",
+     "desc": "Enxerga na penumbra a até 18 m como luz plena, e no escuro como penumbra."
+    },
+    {
+     "name": "Esperteza Gnômica",
+     "desc": "Vantagem em todos os testes de resistência de Inteligência, Sabedoria e Carisma contra magia."
+    }
+   ],
+   "subraces": [
+    {
+     "id": "gnomo-rochas",
+     "name": "Gnomo das Rochas",
+     "asi": {
+      "con": 1
+     },
+     "traits": [
+      {
+       "name": "Conhecimento de Artífice",
+       "desc": "Em Inteligência (História) sobre itens mágicos, alquímicos ou mecanismos, soma o dobro do bônus de proficiência."
+      },
+      {
+       "name": "Engenhoqueiro",
+       "desc": "Proficiência com ferramentas de funileiro. Com 1 hora e 10 po de material, cria um pequeno mecanismo (brinquedo, isqueiro ou caixa de música) que funciona por 24 horas; até três ao mesmo tempo."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "meio-elfo",
+   "name": "Meio-Elfo",
+   "size": "Médio",
+   "speed": 9,
+   "asi": {
+    "car": 2
+   },
+   "asiChoice": {
+    "count": 2,
+    "amount": 1,
+    "exclude": [
+     "car"
+    ]
+   },
+   "skillChoice": 2,
+   "languages": "Comum, Élfico e um idioma à sua escolha",
+   "summary": "Entre dois mundos, combinam a curiosidade humana com a graça élfica e são ótimos diplomatas.",
+   "traits": [
+    {
+     "name": "Aumento no Valor de Habilidade",
+     "desc": "Carisma +2 e outros dois atributos à sua escolha +1."
+    },
+    {
+     "name": "Visão no Escuro",
+     "desc": "Enxerga na penumbra a até 18 m como luz plena, e no escuro como penumbra."
+    },
+    {
+     "name": "Ancestral Feérico",
+     "desc": "Vantagem em resistências contra ser enfeitiçado, e magia não pode colocá-lo para dormir."
+    },
+    {
+     "name": "Versatilidade em Perícia",
+     "desc": "Proficiência em duas perícias à sua escolha."
+    }
+   ]
+  },
+  {
+   "id": "meio-orc",
+   "name": "Meio-Orc",
+   "size": "Médio",
+   "speed": 9,
+   "asi": {
+    "for": 2,
+    "con": 1
+   },
+   "skills": [
+    "Intimidação"
+   ],
+   "languages": "Comum e Orc",
+   "summary": "Fortes e intensos, sobreviventes que carregam a ferocidade orc e a determinação humana.",
+   "traits": [
+    {
+     "name": "Visão no Escuro",
+     "desc": "Enxerga na penumbra a até 18 m como luz plena, e no escuro como penumbra."
+    },
+    {
+     "name": "Ameaçador",
+     "desc": "Proficiência na perícia Intimidação."
+    },
+    {
+     "name": "Resistência Implacável",
+     "desc": "Quando cai a 0 PV sem morrer, pode ficar com 1 PV em vez disso. Uma vez por descanso longo."
+    },
+    {
+     "name": "Ataques Selvagens",
+     "desc": "Num acerto crítico com arma corpo a corpo, role um dos dados de dano da arma mais uma vez e some ao dano extra do crítico."
+    }
+   ]
+  },
+  {
+   "id": "tiefling",
+   "name": "Tiefling",
+   "size": "Médio",
+   "speed": 9,
+   "asi": {
+    "car": 2,
+    "int": 1
+   },
+   "languages": "Comum e Infernal",
+   "summary": "Marcados por uma linhagem infernal, enfrentam desconfiança com autoconfiança e independência.",
+   "traits": [
+    {
+     "name": "Visão no Escuro",
+     "desc": "Enxerga na penumbra a até 18 m como luz plena, e no escuro como penumbra."
+    },
+    {
+     "name": "Resistência Infernal",
+     "desc": "Resistência a dano de fogo."
+    },
+    {
+     "name": "Legado Infernal",
+     "desc": "Conhece o truque Taumaturgia. No 3º nível, conjura Repreensão Infernal (como magia de 2º nível) uma vez por descanso longo; no 5º, Escuridão uma vez por descanso longo. Carisma é o atributo de conjuração."
+    }
+   ]
+  }
+ ],
+ "backgrounds": [
+  {
+   "id": "acolito",
+   "name": "Acólito",
+   "skills": [
+    "Intuição",
+    "Religião"
+   ],
+   "tools": "",
+   "languages": "Dois à sua escolha",
+   "equipment": "Símbolo sagrado, livro de orações ou rosário, 5 varetas de incenso, vestes, roupas comuns e 15 po.",
+   "feature": {
+    "name": "Abrigo dos Fiéis",
+    "desc": "Você e seus companheiros recebem cura gratuita e cuidados em templos da sua fé, e você pode contar com apoio modesto dos fiéis e de um templo ao qual é ligado."
+   }
+  }
+ ],
+ "feats": [
+  {
+   "id": "imobilizador",
+   "name": "Imobilizador",
+   "prereq": "Força 13",
+   "desc": "Vantagem em ataques contra quem você está agarrando, e pode tentar imobilizar a criatura agarrada (ambos ficam contidos)."
+  }
+ ]
+}

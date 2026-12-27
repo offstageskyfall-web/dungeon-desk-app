@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dungeon Desk — Jogador</title>
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="alternate icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/shared/style.css">
+  <link rel="stylesheet" href="/shared/sheet.css">
+  <link rel="stylesheet" href="player.css">
+</head>
+<body data-view="home">
+  <div id="join" class="join">
+    <div class="join-hero">
+      <span class="mark logo-img"><img src="/icon.svg" alt="Dungeon Desk"></span>
+      <p class="eyebrow">Você foi convidado para a mesa</p>
+      <h1 id="campName">Conectando…</h1>
+      <p class="hero-sub">Entre em masmorras, role dados e mate dragões.</p>
+    </div>
+    <form class="join-card">
+      <div class="step"><span class="num">1</span><h3>Como você se chama?</h3></div>
+      <input name="name" required maxlength="32" placeholder="Seu nome" autocomplete="nickname">
+      <div class="step"><span class="num">2</span><h3>Com qual personagem?</h3></div>
+      <div id="charGrid" class="char-grid"></div>
+      <div id="pwField" hidden>
+        <div class="step"><span class="num">3</span><h3>Senha da sala</h3></div>
+        <input name="password" type="password" placeholder="Pergunte ao Mestre">
+      </div>
+      <p class="error" id="joinError"></p>
+      <button class="btn primary big"><svg class="ic sm"><use href="/shared/icons.svg#i-log-in"></use></svg> Entrar na sala</button>
+      <p class="tip"><svg class="ic sm"><use href="/shared/icons.svg#i-headphones"></use></svg> Use fones de ouvido para evitar eco no chat de voz.</p>
+    </form>
+  </div>
+
+  <div id="app" class="player-app" hidden>
+    <header class="topbar">
+      <button type="button" class="mark small logo-img logo-btn" id="campToggle" title="Mostrar ou esconder o nome da campanha"><img src="/icon.svg" alt=""></button>
+      <div class="brand"><small>Campanha</small><b id="tCamp"></b></div>
+      <nav class="pnav">
+        <button data-go="home"><svg class="ic sm"><use href="/shared/icons.svg#i-house"></use></svg><span>Início</span></button>
+        <button data-go="sheet"><svg class="ic sm"><use href="/shared/icons.svg#i-scroll-text"></use></svg><span>Minha ficha</span></button>
+        <button data-go="table"><svg class="ic sm"><use href="/shared/icons.svg#i-compass"></use></svg><span>Mesa</span></button>
+      </nav>
+      <div id="pVoice" class="top-voice"></div>
+      <button class="btn small mix-btn" id="mixBtn" title="Áudio: volume das vozes, da música, dos sons do mapa, das armadilhas e dos dados (só neste aparelho)"><svg class="ic sm"><use href="/shared/icons.svg#i-sliders-horizontal"></use></svg> <span>Áudio</span></button>
+      <button class="btn small tour-btn" id="tourBtn" title="Como usar: rever o tutorial da mesa"><svg class="ic sm"><use href="/shared/icons.svg#i-info"></use></svg></button>
+      <button class="btn small call-gm" id="callGM" title="Chamar a atenção do Mestre (aperte de novo para cancelar)"><svg class="ic sm"><use href="/shared/icons.svg#i-hand"></use></svg><b class="call-pos"></b> <span>Chamar o Mestre</span></button>
+      <div id="heroBadge" class="hero-badge" hidden></div>
+      <div id="initStrip" class="init-strip tbl-only"></div>
+      <span class="spacer"></span>
+      <div class="top-right tbl-only">
+        <span id="spatialInfo" class="pill tbl-only"></span>
+        <button class="btn small tbl-only layout-btn" id="layoutBtn" title="Layout: de que lado ficam a ficha e o chat"><svg class="ic sm"><use href="/shared/icons.svg#i-columns-2"></use></svg> <span>Layout</span><svg class="ic sm lay-caret"><use href="/shared/icons.svg#i-chevron-down"></use></svg></button>
+        <button class="btn small tbl-only" id="centerMe" title="Centralizar no meu token"><svg class="ic sm"><use href="/shared/icons.svg#i-map-pin"></use></svg> Meu token</button>
+        <button class="btn small primary tbl-only" id="fsBtn" title="Tela cheia: só mapa, dados e iniciativa (tecla Z)"><svg class="ic sm"><use href="/shared/icons.svg#i-maximize"></use></svg> Tela cheia</button>
+      </div>
+    </header>
+    <main class="pviews">
+      <section id="homeView" class="pview home"></section>
+      <section id="sheetView" class="pview sheetv" hidden></section>
+      <div id="tableArea" class="table-area" hidden>
+        <aside class="pside">
+          <div id="quickSheet" class="qs"></div>
+          <div id="psideSplit" class="pside-split" title="Arraste para mudar a altura do chat (duplo clique volta ao padrão)"></div>
+          <div id="side" class="side"></div>
+        </aside>
+        <nav class="m-tabs" id="mTabs">
+          <button type="button" data-mt="map" class="on"><svg class="ic sm"><use href="/shared/icons.svg#i-map"></use></svg><span>Mapa</span></button>
+          <button type="button" data-mt="sheet"><svg class="ic sm"><use href="/shared/icons.svg#i-scroll-text"></use></svg><span>Ficha</span></button>
+          <button type="button" data-mt="chat"><svg class="ic sm"><use href="/shared/icons.svg#i-message-square"></use></svg><span>Chat e dados</span></button>
+        </nav>
+        <aside class="pside pside-chat" id="psideChat"></aside>
+        <div id="map" class="map-wrap">
+          <div id="turnBanner" class="turn-banner mesh-frame" hidden><svg class="ic"><use href="/shared/icons.svg#i-sword"></use></svg> É o seu turno!</div>
+          <div class="map-hint"><span class="hm"><b>Arrastar</b> ou <b>WASD</b> mover seu token</span><span class="hm"><b>Q/E</b> girar</span><span class="hm"><b>Roda</b> zoom</span><span class="hm"><b>Duplo clique</b> ping</span><span class="hm"><b>Shift+arrastar</b> medir</span><span class="ht"><b>Arrastar</b> mover seu token</span><span class="ht"><b>Dois dedos</b> zoom e mover o mapa</span><span class="ht"><b>Toque duplo</b> ping</span><span class="ht"><b>Segurar e soltar</b> ver a arte</span></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/shared/dice.js"></script>
+  <script src="/shared/rules.js"></script>
+  <script type="module" src="player.js"></script>
+</body>
+</html>

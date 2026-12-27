@@ -1,0 +1,34 @@
+Sons das armadilhas. Todas as gravações são CC0 1.0 (domínio público): https://creativecommons.org/publicdomain/zero/1.0/
+Cortadas, misturadas e convertidas para mono, 32 kHz.
+
+fire.wav: "Fireball Explosion.wav", de Blankened - https://freesound.org/s/431174/
+fire.wav: "fire_explosion.wav", de ReadeOnly - https://freesound.org/s/186932/
+cold.wav: "ice_cracking_01.flac", de wwstudioswastaken - https://freesound.org/s/624163/
+cold.wav: "Breaking ice - medium 2", de Aurelon - https://freesound.org/s/422625/
+cold.wav: "Deep Boom Hit", de Ontrar-dd - https://freesound.org/s/882994/
+acid.wav: "cig_extinguish.wav", de the_semen_incident - https://freesound.org/s/155660/
+acid.wav: "Sizzle.wav", de CHEATSman115 - https://freesound.org/s/234124/
+lightning.wav: "ELECTRIC_ZAP_001.wav", de JoelAudio - https://freesound.org/s/136542/
+lightning.wav: "ELECTRIC LONG BOOMY PUNCH", de ROHHSADOTCOM - https://freesound.org/s/826215/
+lightning.wav: "Thunder Clap", de roboroo - https://freesound.org/s/436790/
+thunder.wav: "thunder3.ogg", de Josh74000MC - https://freesound.org/s/475094/
+necrotic.wav: "JM_FX_Boom 01a.wav", de Julien_Matthey - https://freesound.org/s/201571/
+necrotic.wav: "Deathmagic.wav", de taure - https://freesound.org/s/568438/
+radiant.wav: "Metallic Slam (Anvil)", de OOF9 - https://freesound.org/s/841804/
+radiant.wav: "Bass Impact - Ki_01.mp3", de Kievinay - https://freesound.org/s/512389/
+radiant.wav: "Choir of Voices - Single Chord", de bone666138 - https://freesound.org/s/274121/
+spikes.wav: "Spiketrap.wav", de Deathscyp - https://freesound.org/s/443806/
+spikes.wav: "Knife Slash Spike Trap sharp sound 4", de rtyrtyrtyrtyrtyrtyrtyrty - https://freesound.org/s/766480/
+blade.wav: "FX - Swoosh - Low Pitch", de bolkmar - https://freesound.org/s/475135/
+blade.wav: "Metallic Whoosh.wav", de MissCellany - https://freesound.org/s/240640/
+rocks.wav: "Bricks/Stones/Rocks/Gravel Falling", de iwanPlays - https://freesound.org/s/567249/
+pit.wav: "Wood Thud Underfoot.wav", de spookymodem - https://freesound.org/s/202106/
+poison.wav: "FOL-gas-leak-01.wav", de henrikcederblad - https://freesound.org/s/615668/
+force.wav: "Powerful impact", de nicorico_120 - https://freesound.org/s/855910/
+psychic.wav: "Magical focus energy", de Iridiuss - https://freesound.org/s/519415/
+trigger.wav: "Pressure Plate", de proolsen - https://freesound.org/s/466272/
+bolts.wav: "Crossbow Firing and Hitting Target", de Ali_6868 - https://freesound.org/s/384919/
+arrows.wav: "Arrow Impact", de Twisted_Euphoria - https://freesound.org/s/205938/
+darts.wav: "Darts.WAV", de 14FPanskaBubik_Lukas - https://freesound.org/s/418530/
+glyph.wav: "Force Field Power Up", de Qvantor - https://freesound.org/s/886823/
+pit.wav (alçapão): "100 CC0 SFX #2", de rubberduck - https://opengameart.org/content/100-cc0-sfx-2

@@ -1,0 +1,5 @@
+Gravações de dados rolando: "SFX Pack - Rolling Dice", de Halfwits & Failed Crits (gravado por Jonathan Swenson).
+https://halfwitsfailedcrits.itch.io/sfx-pack-rolling-dice
+Licença: CC0 1.0 (domínio público) - https://creativecommons.org/publicdomain/zero/1.0/
+Convertidas para mono, 32 kHz. Cortados o silêncio e o trecho dos dados chacoalhando na mão: cada arquivo começa no lançamento.
+Nome dos arquivos: <dado>-<quantidade>.wav (ex.: d6-3.wav = três d6).

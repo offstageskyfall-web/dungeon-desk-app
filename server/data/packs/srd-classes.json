@@ -1,0 +1,2246 @@
+{
+ "meta": {
+  "id": "srd",
+  "name": "SRD 5.1",
+  "source": "SRD 5.1",
+  "license": "CC-BY-4.0"
+ },
+ "classes": [
+  {
+   "id": "barbaro",
+   "name": "Bárbaro",
+   "hitDie": 12,
+   "primary": "Força",
+   "saves": [
+    "for",
+    "con"
+   ],
+   "armor": "Armaduras leves e médias, escudos",
+   "weapons": "Armas simples e marciais",
+   "tools": "",
+   "skills": {
+    "choose": 2,
+    "from": [
+     "Adestrar Animais",
+     "Atletismo",
+     "Intimidação",
+     "Natureza",
+     "Percepção",
+     "Sobrevivência"
+    ]
+   },
+   "equipment": "Machado grande (ou arma marcial corpo a corpo), duas machadinhas (ou arma simples), pacote de aventureiro e quatro azagaias.",
+   "subclassLevel": 3,
+   "subclassLabel": "Caminho Primitivo",
+   "unarmoredDefense": "con",
+   "fastMovement": {
+    "level": 5,
+    "bonus": 3
+   },
+   "capstoneAbilities": {
+    "for": 4,
+    "con": 4
+   },
+   "resources": [
+    {
+     "name": "Fúrias por descanso longo",
+     "byLevel": [
+      2,
+      2,
+      3,
+      3,
+      3,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      5,
+      5,
+      5,
+      5,
+      5,
+      6,
+      6,
+      6,
+      "Ilimitadas"
+     ]
+    },
+    {
+     "name": "Dano de fúria",
+     "byLevel": [
+      "+2",
+      "+2",
+      "+2",
+      "+2",
+      "+2",
+      "+2",
+      "+2",
+      "+2",
+      "+3",
+      "+3",
+      "+3",
+      "+3",
+      "+3",
+      "+3",
+      "+3",
+      "+4",
+      "+4",
+      "+4",
+      "+4",
+      "+4"
+     ]
+    }
+   ],
+   "features": [
+    {
+     "level": 1,
+     "name": "Fúria",
+     "desc": "Com uma ação bônus, sem armadura pesada, entra em fúria por 1 minuto: vantagem em testes e resistências de Força, bônus de dano de fúria em ataques corpo a corpo com Força e resistência a dano de concussão, cortante e perfurante. Não conjura nem se concentra em magias. Acaba antes se você não atacar nem sofrer dano no turno."
+    },
+    {
+     "level": 1,
+     "name": "Defesa sem Armadura",
+     "desc": "Sem armadura, sua CA é 10 + mod. de Destreza + mod. de Constituição (pode usar escudo)."
+    },
+    {
+     "level": 2,
+     "name": "Ataque Descuidado",
+     "desc": "No primeiro ataque do turno, pode atacar com vantagem usando Força corpo a corpo; até seu próximo turno, ataques contra você também têm vantagem."
+    },
+    {
+     "level": 2,
+     "name": "Sentido de Perigo",
+     "desc": "Vantagem em resistências de Destreza contra efeitos que você pode ver, como armadilhas e magias, se não estiver cego, surdo ou incapacitado."
+    },
+    {
+     "level": 3,
+     "name": "Caminho Primitivo",
+     "desc": "Escolha o caminho que molda sua fúria; ele concede características no 3º, 6º, 10º e 14º níveis."
+    },
+    {
+     "level": 5,
+     "name": "Ataque Extra",
+     "desc": "Ataca duas vezes quando usa a ação Atacar."
+    },
+    {
+     "level": 5,
+     "name": "Movimento Rápido",
+     "desc": "+3 m de deslocamento quando não usa armadura pesada."
+    },
+    {
+     "level": 7,
+     "name": "Instinto Selvagem",
+     "desc": "Vantagem na iniciativa; se for surpreendido, pode agir normalmente no primeiro turno se entrar em fúria antes de qualquer outra coisa."
+    },
+    {
+     "level": 9,
+     "name": "Crítico Brutal",
+     "desc": "Num crítico corpo a corpo, rola um dado de dano extra da arma (2 dados no 13º, 3 no 17º)."
+    },
+    {
+     "level": 11,
+     "name": "Fúria Implacável",
+     "desc": "Em fúria, se cair a 0 PV sem morrer, faz resistência de Constituição CD 10 para ficar com 1 PV; a CD aumenta em 5 a cada uso até um descanso."
+    },
+    {
+     "level": 15,
+     "name": "Fúria Persistente",
+     "desc": "A fúria só termina antes do tempo se você cair inconsciente ou decidir encerrá-la."
+    },
+    {
+     "level": 18,
+     "name": "Força Indomável",
+     "desc": "Se o total de um teste de Força for menor que seu valor de Força, use o valor de Força no lugar."
+    },
+    {
+     "level": 20,
+     "name": "Campeão Primitivo",
+     "desc": "Força e Constituição aumentam em 4, com máximo 24 (já aplicado na ficha)."
+    }
+   ]
+  },
+  {
+   "id": "bardo",
+   "name": "Bardo",
+   "hitDie": 8,
+   "primary": "Carisma",
+   "saves": [
+    "des",
+    "car"
+   ],
+   "armor": "Armaduras leves",
+   "weapons": "Armas simples, bestas de mão, espadas longas, rapieiras e espadas curtas",
+   "tools": "Três instrumentos musicais",
+   "skills": {
+    "choose": 3,
+    "from": [
+     "Acrobacia",
+     "Adestrar Animais",
+     "Arcanismo",
+     "Atletismo",
+     "Atuação",
+     "Enganação",
+     "Furtividade",
+     "História",
+     "Intimidação",
+     "Intuição",
+     "Investigação",
+     "Medicina",
+     "Natureza",
+     "Percepção",
+     "Persuasão",
+     "Prestidigitação",
+     "Religião",
+     "Sobrevivência"
+    ]
+   },
+   "equipment": "Rapieira (ou espada longa ou arma simples), pacote de diplomata ou de artista, alaúde (ou outro instrumento), armadura de couro e adaga.",
+   "subclassLevel": 3,
+   "subclassLabel": "Colégio de Bardo",
+   "jackOfAllTrades": 2,
+   "expertise": [
+    {
+     "level": 3,
+     "count": 2
+    },
+    {
+     "level": 10,
+     "count": 2
+    }
+   ],
+   "spellcasting": {
+    "ability": "car",
+    "type": "known",
+    "progression": "full",
+    "list": "Bardo",
+    "cantrips": [
+     2,
+     2,
+     2,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4
+    ],
+    "known": [
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     14,
+     15,
+     15,
+     16,
+     18,
+     19,
+     19,
+     20,
+     22,
+     22,
+     22
+    ]
+   },
+   "resources": [
+    {
+     "name": "Dado de Inspiração",
+     "byLevel": [
+      "d6",
+      "d6",
+      "d6",
+      "d6",
+      "d8",
+      "d8",
+      "d8",
+      "d8",
+      "d8",
+      "d10",
+      "d10",
+      "d10",
+      "d10",
+      "d10",
+      "d12",
+      "d12",
+      "d12",
+      "d12",
+      "d12",
+      "d12"
+     ]
+    },
+    {
+     "name": "Canção do Descanso",
+     "byLevel": [
+      null,
+      "d6",
+      "d6",
+      "d6",
+      "d6",
+      "d6",
+      "d6",
+      "d6",
+      "d8",
+      "d8",
+      "d8",
+      "d8",
+      "d10",
+      "d10",
+      "d10",
+      "d10",
+      "d12",
+      "d12",
+      "d12",
+      "d12"
+     ]
+    }
+   ],
+   "features": [
+    {
+     "level": 1,
+     "name": "Conjuração",
+     "desc": "Conjura magias de bardo usando Carisma, com instrumento musical como foco. Magias conhecidas e truques aumentam com o nível; pode trocar uma magia conhecida ao subir de nível. Conjura rituais que conhece."
+    },
+    {
+     "level": 1,
+     "name": "Inspiração de Bardo",
+     "desc": "Com uma ação bônus, dá a uma criatura a até 18 m que ouça você um dado de inspiração para somar a um teste, ataque ou resistência nos próximos 10 minutos. Usos iguais ao mod. de Carisma (mínimo 1) por descanso longo."
+    },
+    {
+     "level": 2,
+     "name": "Versatilidade",
+     "desc": "Soma metade do bônus de proficiência (arredondado para baixo) a testes de habilidade em que não é proficiente."
+    },
+    {
+     "level": 2,
+     "name": "Canção do Descanso",
+     "desc": "Durante um descanso curto, aliados que gastarem Dados de Vida e ouvirem você recuperam o dado da canção em PV extras."
+    },
+    {
+     "level": 3,
+     "name": "Colégio de Bardo",
+     "desc": "Escolha seu colégio; concede características no 3º, 6º e 14º níveis."
+    },
+    {
+     "level": 3,
+     "name": "Aptidão",
+     "desc": "Escolha duas proficiências em perícias: seu bônus de proficiência é dobrado nelas. Mais duas no 10º nível."
+    },
+    {
+     "level": 5,
+     "name": "Fonte de Inspiração",
+     "desc": "Recupera todos os usos de Inspiração de Bardo em descansos curtos ou longos."
+    },
+    {
+     "level": 6,
+     "name": "Canção de Proteção",
+     "desc": "Com uma ação, inicia uma performance de até 1 minuto: você e aliados a até 9 m têm vantagem em resistências contra ficar amedrontado ou enfeitiçado."
+    },
+    {
+     "level": 10,
+     "name": "Segredos Mágicos",
+     "desc": "Aprende duas magias de qualquer classe, que contam como magias de bardo. Mais duas no 14º e no 18º níveis."
+    },
+    {
+     "level": 20,
+     "name": "Inspiração Superior",
+     "desc": "Ao rolar iniciativa sem usos de Inspiração de Bardo, recupera um uso."
+    }
+   ]
+  },
+  {
+   "id": "bruxo",
+   "name": "Bruxo",
+   "hitDie": 8,
+   "primary": "Carisma",
+   "saves": [
+    "sab",
+    "car"
+   ],
+   "armor": "Armaduras leves",
+   "weapons": "Armas simples",
+   "tools": "",
+   "skills": {
+    "choose": 2,
+    "from": [
+     "Arcanismo",
+     "Enganação",
+     "História",
+     "Intimidação",
+     "Investigação",
+     "Natureza",
+     "Religião"
+    ]
+   },
+   "equipment": "Besta leve e 20 virotes (ou arma simples), bolsa de componentes ou foco arcano, pacote de estudioso ou de explorador de masmorras, armadura de couro, arma simples e duas adagas.",
+   "subclassLevel": 1,
+   "subclassLabel": "Patrono Transcendental",
+   "spellcasting": {
+    "ability": "car",
+    "type": "known",
+    "progression": "pact",
+    "list": "Bruxo",
+    "cantrips": [
+     2,
+     2,
+     2,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4
+    ],
+    "known": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     10,
+     11,
+     11,
+     12,
+     12,
+     13,
+     13,
+     14,
+     14,
+     15,
+     15
+    ]
+   },
+   "mysticArcanum": [
+    {
+     "level": 11,
+     "spellLevel": 6
+    },
+    {
+     "level": 13,
+     "spellLevel": 7
+    },
+    {
+     "level": 15,
+     "spellLevel": 8
+    },
+    {
+     "level": 17,
+     "spellLevel": 9
+    }
+   ],
+   "resources": [
+    {
+     "name": "Invocações conhecidas",
+     "byLevel": [
+      0,
+      2,
+      2,
+      2,
+      3,
+      3,
+      4,
+      4,
+      5,
+      5,
+      5,
+      6,
+      6,
+      6,
+      7,
+      7,
+      7,
+      8,
+      8,
+      8
+     ]
+    }
+   ],
+   "features": [
+    {
+     "level": 1,
+     "name": "Patrono Transcendental",
+     "desc": "Você fez um pacto com um ser de outro mundo; ele concede características no 1º, 6º, 10º e 14º níveis."
+    },
+    {
+     "level": 1,
+     "name": "Magia de Pacto",
+     "desc": "Conjura magias de bruxo com Carisma. Tem poucos espaços, todos do mesmo nível (sobe até o 5º), recuperados em descanso curto ou longo."
+    },
+    {
+     "level": 2,
+     "name": "Invocações Místicas",
+     "desc": "Aprende fragmentos de conhecimento proibido que dão habilidades permanentes ou magias à vontade (ex.: Rajada Agonizante, Visão Diabólica). Ganha mais com o nível e pode trocar uma ao subir de nível."
+    },
+    {
+     "level": 3,
+     "name": "Dádiva do Pacto",
+     "desc": "Escolha: Pacto da Corrente (familiar especial), Pacto da Lâmina (arma de pacto que você invoca) ou Pacto do Tomo (livro com três truques de qualquer classe)."
+    },
+    {
+     "level": 11,
+     "name": "Arcana Mística",
+     "desc": "Escolha uma magia de 6º nível de bruxo para conjurar uma vez por descanso longo sem gastar espaço. Ganha uma de 7º (13º), 8º (15º) e 9º (17º) níveis."
+    },
+    {
+     "level": 20,
+     "name": "Mestre Místico",
+     "desc": "Com 1 minuto suplicando ao patrono, recupera todos os espaços de Magia de Pacto. Uma vez por descanso longo."
+    }
+   ]
+  },
+  {
+   "id": "clerigo",
+   "name": "Clérigo",
+   "hitDie": 8,
+   "primary": "Sabedoria",
+   "saves": [
+    "sab",
+    "car"
+   ],
+   "armor": "Armaduras leves e médias, escudos",
+   "weapons": "Armas simples",
+   "tools": "",
+   "skills": {
+    "choose": 2,
+    "from": [
+     "História",
+     "Intuição",
+     "Medicina",
+     "Persuasão",
+     "Religião"
+    ]
+   },
+   "equipment": "Maça (ou martelo de guerra, se proficiente), brunea (ou couro, ou cota de malha se proficiente), besta leve e 20 virotes (ou arma simples), pacote de sacerdote ou de aventureiro, escudo e símbolo sagrado.",
+   "subclassLevel": 1,
+   "subclassLabel": "Domínio Divino",
+   "spellcasting": {
+    "ability": "sab",
+    "type": "prepared",
+    "progression": "full",
+    "list": "Clérigo",
+    "cantrips": [
+     3,
+     3,
+     3,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5
+    ]
+   },
+   "resources": [
+    {
+     "name": "Canalizar Divindade (por descanso)",
+     "byLevel": [
+      0,
+      1,
+      1,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      3,
+      3,
+      3
+     ]
+    },
+    {
+     "name": "Destruir Mortos-Vivos (ND)",
+     "byLevel": [
+      null,
+      null,
+      null,
+      null,
+      "1/2",
+      "1/2",
+      "1/2",
+      "1",
+      "1",
+      "1",
+      "2",
+      "2",
+      "2",
+      "3",
+      "3",
+      "3",
+      "4",
+      "4",
+      "4",
+      "4"
+     ]
+    }
+   ],
+   "features": [
+    {
+     "level": 1,
+     "name": "Conjuração",
+     "desc": "Prepara magias de clérigo a cada descanso longo (mod. de Sabedoria + nível), conjurando com Sabedoria e símbolo sagrado como foco. Magias de domínio estão sempre preparadas. Conjura rituais preparados."
+    },
+    {
+     "level": 1,
+     "name": "Domínio Divino",
+     "desc": "Escolha um domínio ligado à sua divindade; ele dá magias de domínio e características no 1º, 2º, 6º, 8º e 17º níveis."
+    },
+    {
+     "level": 2,
+     "name": "Canalizar Divindade",
+     "desc": "Canaliza energia divina para efeitos especiais (Expulsar Mortos-Vivos e um efeito do seu domínio). Recupera em descanso curto ou longo; 2 usos no 6º nível e 3 no 18º."
+    },
+    {
+     "level": 2,
+     "name": "Expulsar Mortos-Vivos",
+     "desc": "Com uma ação e um uso de Canalizar Divindade, mortos-vivos a até 9 m que vejam ou ouçam você fazem resistência de Sabedoria ou ficam expulsos (fogem de você) por 1 minuto ou até sofrerem dano."
+    },
+    {
+     "level": 5,
+     "name": "Destruir Mortos-Vivos",
+     "desc": "Mortos-vivos de ND baixo que falharem contra Expulsar Mortos-Vivos são destruídos (ND 1/2 no 5º, 1 no 8º, 2 no 11º, 3 no 14º e 4 no 17º)."
+    },
+    {
+     "level": 10,
+     "name": "Intervenção Divina",
+     "desc": "Com uma ação, implore ajuda divina: se rolar d100 igual ou menor que seu nível de clérigo, sua divindade intervém (efeito a critério do Mestre). Se funcionar, só pode tentar de novo após 7 dias; se falhar, após um descanso longo."
+    },
+    {
+     "level": 20,
+     "name": "Aprimoramento de Intervenção Divina",
+     "desc": "Seu pedido de Intervenção Divina funciona automaticamente."
+    }
+   ]
+  },
+  {
+   "id": "druida",
+   "name": "Druida",
+   "hitDie": 8,
+   "primary": "Sabedoria",
+   "saves": [
+    "int",
+    "sab"
+   ],
+   "armor": "Armaduras leves e médias e escudos (não metálicos)",
+   "weapons": "Clavas, adagas, dardos, azagaias, maças, bordões, cimitarras, foices, fundas e lanças",
+   "tools": "Kit de herbalismo",
+   "skills": {
+    "choose": 2,
+    "from": [
+     "Arcanismo",
+     "Adestrar Animais",
+     "Intuição",
+     "Medicina",
+     "Natureza",
+     "Percepção",
+     "Religião",
+     "Sobrevivência"
+    ]
+   },
+   "equipment": "Escudo de madeira (ou arma simples), cimitarra (ou arma simples corpo a corpo), armadura de couro, pacote de aventureiro e foco druídico.",
+   "subclassLevel": 2,
+   "subclassLabel": "Círculo Druídico",
+   "spellcasting": {
+    "ability": "sab",
+    "type": "prepared",
+    "progression": "full",
+    "list": "Druida",
+    "cantrips": [
+     2,
+     2,
+     2,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4
+    ]
+   },
+   "resources": [
+    {
+     "name": "Forma Selvagem (ND máximo)",
+     "byLevel": [
+      null,
+      "1/4 (sem voo/natação)",
+      "1/4 (sem voo/natação)",
+      "1/2 (sem voo)",
+      "1/2 (sem voo)",
+      "1/2 (sem voo)",
+      "1/2 (sem voo)",
+      "1",
+      "1",
+      "1",
+      "1",
+      "1",
+      "1",
+      "1",
+      "1",
+      "1",
+      "1",
+      "1",
+      "1",
+      "1"
+     ]
+    }
+   ],
+   "features": [
+    {
+     "level": 1,
+     "name": "Druídico",
+     "desc": "Conhece o idioma secreto dos druidas e deixa mensagens ocultas que só outros druidas percebem."
+    },
+    {
+     "level": 1,
+     "name": "Conjuração",
+     "desc": "Prepara magias de druida a cada descanso longo (mod. de Sabedoria + nível), conjurando com Sabedoria e foco druídico. Conjura rituais preparados."
+    },
+    {
+     "level": 2,
+     "name": "Forma Selvagem",
+     "desc": "Com uma ação, assume a forma de uma besta que já viu (ND máximo e restrições conforme o nível) por até metade do seu nível em horas. Usa as estatísticas da besta mas mantém mente e perícias; volta ao normal com 0 PV na forma. Dois usos por descanso curto ou longo."
+    },
+    {
+     "level": 2,
+     "name": "Círculo Druídico",
+     "desc": "Escolha seu círculo; concede características no 2º, 6º, 10º e 14º níveis."
+    },
+    {
+     "level": 18,
+     "name": "Corpo Atemporal",
+     "desc": "Envelhece apenas 1 ano a cada 10 que passam."
+    },
+    {
+     "level": 18,
+     "name": "Magias da Besta",
+     "desc": "Pode conjurar muitas magias na Forma Selvagem (componentes verbais e somáticos, mas não materiais caros)."
+    },
+    {
+     "level": 20,
+     "name": "Arquidruida",
+     "desc": "Usa Forma Selvagem ilimitadamente e ignora componentes verbais, somáticos e materiais sem custo das suas magias de druida."
+    }
+   ]
+  },
+  {
+   "id": "feiticeiro",
+   "name": "Feiticeiro",
+   "hitDie": 6,
+   "primary": "Carisma",
+   "saves": [
+    "con",
+    "car"
+   ],
+   "armor": "Nenhuma",
+   "weapons": "Adagas, dardos, fundas, bordões e bestas leves",
+   "tools": "",
+   "skills": {
+    "choose": 2,
+    "from": [
+     "Arcanismo",
+     "Enganação",
+     "Intuição",
+     "Intimidação",
+     "Persuasão",
+     "Religião"
+    ]
+   },
+   "equipment": "Besta leve e 20 virotes (ou arma simples), bolsa de componentes ou foco arcano, pacote de explorador de masmorras ou de aventureiro e duas adagas.",
+   "subclassLevel": 1,
+   "subclassLabel": "Origem de Feitiçaria",
+   "spellcasting": {
+    "ability": "car",
+    "type": "known",
+    "progression": "full",
+    "list": "Feiticeiro",
+    "cantrips": [
+     4,
+     4,
+     4,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     6,
+     6,
+     6,
+     6,
+     6,
+     6,
+     6,
+     6,
+     6,
+     6,
+     6
+    ],
+    "known": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     12,
+     13,
+     13,
+     14,
+     14,
+     15,
+     15,
+     15,
+     15
+    ]
+   },
+   "resources": [
+    {
+     "name": "Pontos de Feitiçaria",
+     "byLevel": [
+      0,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+     ]
+    },
+    {
+     "name": "Metamágicas conhecidas",
+     "byLevel": [
+      0,
+      0,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      4,
+      4,
+      4,
+      4
+     ]
+    }
+   ],
+   "features": [
+    {
+     "level": 1,
+     "name": "Conjuração",
+     "desc": "Conjura magias de feiticeiro com Carisma, usando foco arcano. Conhece um número fixo de magias e pode trocar uma ao subir de nível."
+    },
+    {
+     "level": 1,
+     "name": "Origem de Feitiçaria",
+     "desc": "A fonte da sua magia inata; concede características no 1º, 6º, 14º e 18º níveis."
+    },
+    {
+     "level": 2,
+     "name": "Fonte de Magia",
+     "desc": "Tem pontos de feitiçaria (igual ao nível) recuperados em descanso longo. Com uma ação bônus, converte pontos em espaços de magia (2 pontos = 1º nível, 3 = 2º, 5 = 3º, 6 = 4º, 7 = 5º) ou espaços em pontos (pontos = nível do espaço)."
+    },
+    {
+     "level": 3,
+     "name": "Metamágica",
+     "desc": "Aprende duas opções para moldar magias gastando pontos de feitiçaria: Magia Acelerada, Cuidadosa, Distante, Duplicada, Estendida, Potencializada, Sutil ou Elevada. Mais uma no 10º e no 17º."
+    },
+    {
+     "level": 20,
+     "name": "Restauração Mística",
+     "desc": "Recupera 4 pontos de feitiçaria ao terminar um descanso curto."
+    }
+   ]
+  },
+  {
+   "id": "guerreiro",
+   "name": "Guerreiro",
+   "hitDie": 10,
+   "primary": "Força ou Destreza",
+   "saves": [
+    "for",
+    "con"
+   ],
+   "armor": "Todas as armaduras e escudos",
+   "weapons": "Armas simples e marciais",
+   "tools": "",
+   "skills": {
+    "choose": 2,
+    "from": [
+     "Acrobacia",
+     "Adestrar Animais",
+     "Atletismo",
+     "História",
+     "Intuição",
+     "Intimidação",
+     "Percepção",
+     "Sobrevivência"
+    ]
+   },
+   "equipment": "Cota de malha (ou couro, arco longo e 20 flechas), arma marcial e escudo (ou duas armas marciais), besta leve e 20 virotes (ou duas machadinhas), pacote de explorador de masmorras ou de aventureiro.",
+   "subclassLevel": 3,
+   "subclassLabel": "Arquétipo Marcial",
+   "asiLevels": [
+    4,
+    6,
+    8,
+    12,
+    14,
+    16,
+    19
+   ],
+   "fightingStyle": 1,
+   "resources": [
+    {
+     "name": "Ataques por ação",
+     "byLevel": [
+      1,
+      1,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      4
+     ]
+    },
+    {
+     "name": "Surto de Ação",
+     "byLevel": [
+      null,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2
+     ]
+    },
+    {
+     "name": "Indomável",
+     "byLevel": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      1,
+      1,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      3,
+      3,
+      3,
+      3
+     ]
+    }
+   ],
+   "features": [
+    {
+     "level": 1,
+     "name": "Estilo de Luta",
+     "desc": "Escolha um estilo: Arquearia (+2 em ataques à distância), Defesa (+1 de CA com armadura), Duelismo (+2 de dano com arma de uma mão e a outra livre), Combate com Armas Grandes (rola de novo 1 ou 2 no dano de armas de duas mãos), Proteção (reação para impor desvantagem num ataque contra aliado, com escudo) ou Combate com Duas Armas (soma o modificador no dano do segundo ataque)."
+    },
+    {
+     "level": 1,
+     "name": "Retomar o Fôlego",
+     "desc": "Com uma ação bônus, recupera 1d10 + nível de guerreiro em PV. Uma vez por descanso curto ou longo."
+    },
+    {
+     "level": 2,
+     "name": "Surto de Ação",
+     "desc": "No seu turno, faz uma ação extra. Uma vez por descanso curto ou longo (duas vezes, mas só uma por turno, a partir do 17º)."
+    },
+    {
+     "level": 3,
+     "name": "Arquétipo Marcial",
+     "desc": "Escolha seu arquétipo; concede características no 3º, 7º, 10º, 15º e 18º níveis."
+    },
+    {
+     "level": 5,
+     "name": "Ataque Extra",
+     "desc": "Ataca duas vezes com a ação Atacar; três vezes no 11º nível e quatro no 20º."
+    },
+    {
+     "level": 9,
+     "name": "Indomável",
+     "desc": "Pode rolar de novo um teste de resistência que falhou, usando o novo resultado. Uma vez por descanso longo (duas no 13º, três no 17º)."
+    }
+   ]
+  },
+  {
+   "id": "ladino",
+   "name": "Ladino",
+   "hitDie": 8,
+   "primary": "Destreza",
+   "saves": [
+    "des",
+    "int"
+   ],
+   "armor": "Armaduras leves",
+   "weapons": "Armas simples, bestas de mão, espadas longas, rapieiras e espadas curtas",
+   "tools": "Ferramentas de ladrão",
+   "skills": {
+    "choose": 4,
+    "from": [
+     "Acrobacia",
+     "Atletismo",
+     "Atuação",
+     "Enganação",
+     "Furtividade",
+     "Intimidação",
+     "Intuição",
+     "Investigação",
+     "Percepção",
+     "Persuasão",
+     "Prestidigitação"
+    ]
+   },
+   "equipment": "Rapieira (ou espada curta), arco curto e 20 flechas (ou espada curta), pacote de assaltante, explorador de masmorras ou aventureiro, armadura de couro, duas adagas e ferramentas de ladrão.",
+   "subclassLevel": 3,
+   "subclassLabel": "Arquétipo de Ladino",
+   "asiLevels": [
+    4,
+    8,
+    10,
+    12,
+    16,
+    19
+   ],
+   "expertise": [
+    {
+     "level": 1,
+     "count": 2
+    },
+    {
+     "level": 6,
+     "count": 2
+    }
+   ],
+   "resources": [
+    {
+     "name": "Ataque Furtivo",
+     "byLevel": [
+      "1d6",
+      "1d6",
+      "2d6",
+      "2d6",
+      "3d6",
+      "3d6",
+      "4d6",
+      "4d6",
+      "5d6",
+      "5d6",
+      "6d6",
+      "6d6",
+      "7d6",
+      "7d6",
+      "8d6",
+      "8d6",
+      "9d6",
+      "9d6",
+      "10d6",
+      "10d6"
+     ]
+    }
+   ],
+   "features": [
+    {
+     "level": 1,
+     "name": "Especialização",
+     "desc": "Escolha duas perícias proficientes (ou uma perícia e ferramentas de ladrão): bônus de proficiência dobrado nelas. Mais duas no 6º nível."
+    },
+    {
+     "level": 1,
+     "name": "Ataque Furtivo",
+     "desc": "Uma vez por turno, causa dano extra (veja a tabela) a uma criatura que acertar com arma de acuidade ou à distância, se tiver vantagem ou se um aliado não incapacitado estiver a 1,5 m do alvo (e você não tiver desvantagem)."
+    },
+    {
+     "level": 1,
+     "name": "Gíria de Ladrão",
+     "desc": "Conhece o dialeto secreto dos ladrões, com sinais e códigos para esconder mensagens em conversas."
+    },
+    {
+     "level": 2,
+     "name": "Ação Ardilosa",
+     "desc": "Pode usar Disparada, Desengajar ou Esconder como ação bônus."
+    },
+    {
+     "level": 3,
+     "name": "Arquétipo de Ladino",
+     "desc": "Escolha seu arquétipo; concede características no 3º, 9º, 13º e 17º níveis."
+    },
+    {
+     "level": 5,
+     "name": "Esquiva Sobrenatural",
+     "desc": "Quando um atacante que você vê o acerta, use a reação para reduzir o dano à metade."
+    },
+    {
+     "level": 7,
+     "name": "Evasão",
+     "desc": "Em efeitos de resistência de Destreza para metade do dano, não sofre dano se passar e só metade se falhar."
+    },
+    {
+     "level": 11,
+     "name": "Talento Confiável",
+     "desc": "Em testes de perícias em que é proficiente, trate resultados de 9 ou menos no d20 como 10."
+    },
+    {
+     "level": 14,
+     "name": "Sentido Cego",
+     "desc": "Sabe a posição de criaturas escondidas ou invisíveis a até 3 m, se puder ouvir."
+    },
+    {
+     "level": 15,
+     "name": "Mente Escorregadia",
+     "desc": "Proficiência em testes de resistência de Sabedoria."
+    },
+    {
+     "level": 18,
+     "name": "Elusivo",
+     "desc": "Ataques contra você nunca têm vantagem, a menos que esteja incapacitado."
+    },
+    {
+     "level": 20,
+     "name": "Golpe de Sorte",
+     "desc": "Transforma um ataque que errou em acerto, ou um teste de habilidade falho em 20 natural. Uma vez por descanso curto ou longo."
+    }
+   ]
+  },
+  {
+   "id": "mago",
+   "name": "Mago",
+   "hitDie": 6,
+   "primary": "Inteligência",
+   "saves": [
+    "int",
+    "sab"
+   ],
+   "armor": "Nenhuma",
+   "weapons": "Adagas, dardos, fundas, bordões e bestas leves",
+   "tools": "",
+   "skills": {
+    "choose": 2,
+    "from": [
+     "Arcanismo",
+     "História",
+     "Intuição",
+     "Investigação",
+     "Medicina",
+     "Religião"
+    ]
+   },
+   "equipment": "Bordão (ou adaga), bolsa de componentes ou foco arcano, pacote de estudioso ou de explorador e grimório.",
+   "subclassLevel": 2,
+   "subclassLabel": "Tradição Arcana",
+   "spellcasting": {
+    "ability": "int",
+    "type": "spellbook",
+    "progression": "full",
+    "list": "Mago",
+    "cantrips": [
+     3,
+     3,
+     3,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5
+    ]
+   },
+   "features": [
+    {
+     "level": 1,
+     "name": "Conjuração",
+     "desc": "Mantém um grimório (começa com seis magias de 1º nível e ganha duas por nível; pode copiar outras encontradas). Prepara mod. de Inteligência + nível magias do grimório a cada descanso longo. Conjura rituais do grimório sem prepará-los."
+    },
+    {
+     "level": 1,
+     "name": "Recuperação Arcana",
+     "desc": "Uma vez por dia, num descanso curto, recupera espaços de magia com níveis somados até metade do seu nível de mago (arredondado para cima), nenhum de 6º nível ou mais."
+    },
+    {
+     "level": 2,
+     "name": "Tradição Arcana",
+     "desc": "Escolha uma escola de magia; ela concede características no 2º, 6º, 10º e 14º níveis."
+    },
+    {
+     "level": 18,
+     "name": "Dominar Magia",
+     "desc": "Escolha uma magia de 1º e uma de 2º nível do grimório: pode conjurá-las no nível mais baixo sem gastar espaço. Pode trocá-las com 8 horas de estudo."
+    },
+    {
+     "level": 20,
+     "name": "Assinatura Mágica",
+     "desc": "Escolha duas magias de 3º nível do grimório: ficam sempre preparadas e cada uma pode ser conjurada uma vez por descanso curto ou longo sem gastar espaço."
+    }
+   ]
+  },
+  {
+   "id": "monge",
+   "name": "Monge",
+   "hitDie": 8,
+   "primary": "Destreza e Sabedoria",
+   "saves": [
+    "for",
+    "des"
+   ],
+   "armor": "Nenhuma",
+   "weapons": "Armas simples e espadas curtas",
+   "tools": "Um tipo de ferramenta de artesão ou instrumento musical",
+   "skills": {
+    "choose": 2,
+    "from": [
+     "Acrobacia",
+     "Atletismo",
+     "Furtividade",
+     "História",
+     "Intuição",
+     "Religião"
+    ]
+   },
+   "equipment": "Espada curta (ou arma simples), pacote de explorador de masmorras ou de aventureiro e 10 dardos.",
+   "subclassLevel": 3,
+   "subclassLabel": "Tradição Monástica",
+   "unarmoredDefense": "sab",
+   "unarmoredMovement": [
+    0,
+    3,
+    3,
+    3,
+    3,
+    4.5,
+    4.5,
+    4.5,
+    4.5,
+    6,
+    6,
+    6,
+    6,
+    7.5,
+    7.5,
+    7.5,
+    7.5,
+    9,
+    9,
+    9
+   ],
+   "resources": [
+    {
+     "name": "Artes Marciais",
+     "byLevel": [
+      "1d4",
+      "1d4",
+      "1d4",
+      "1d4",
+      "1d6",
+      "1d6",
+      "1d6",
+      "1d6",
+      "1d6",
+      "1d6",
+      "1d8",
+      "1d8",
+      "1d8",
+      "1d8",
+      "1d8",
+      "1d8",
+      "1d10",
+      "1d10",
+      "1d10",
+      "1d10"
+     ]
+    },
+    {
+     "name": "Pontos de Chi",
+     "byLevel": [
+      0,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+     ]
+    },
+    {
+     "name": "Movimento sem Armadura",
+     "byLevel": [
+      null,
+      "+3 m",
+      "+3 m",
+      "+3 m",
+      "+3 m",
+      "+4,5 m",
+      "+4,5 m",
+      "+4,5 m",
+      "+4,5 m",
+      "+6 m",
+      "+6 m",
+      "+6 m",
+      "+6 m",
+      "+7,5 m",
+      "+7,5 m",
+      "+7,5 m",
+      "+7,5 m",
+      "+9 m",
+      "+9 m",
+      "+9 m"
+     ]
+    }
+   ],
+   "features": [
+    {
+     "level": 1,
+     "name": "Defesa sem Armadura",
+     "desc": "Sem armadura nem escudo, sua CA é 10 + mod. de Destreza + mod. de Sabedoria."
+    },
+    {
+     "level": 1,
+     "name": "Artes Marciais",
+     "desc": "Com ataques desarmados e armas de monge, usa Destreza no lugar de Força, rola o dado de artes marciais no dano e, após atacar com a ação Atacar, faz um ataque desarmado como ação bônus."
+    },
+    {
+     "level": 2,
+     "name": "Chi",
+     "desc": "Tem pontos de chi (igual ao nível) recuperados em descanso curto ou longo. Gaste 1 ponto para: Rajada de Golpes (dois ataques desarmados como ação bônus), Defesa Paciente (Esquivar como ação bônus) ou Passo do Vento (Desengajar ou Disparada como ação bônus, e salto dobrado). CD = 8 + proficiência + mod. de Sabedoria."
+    },
+    {
+     "level": 2,
+     "name": "Movimento sem Armadura",
+     "desc": "Ganha deslocamento extra sem armadura nem escudo (veja a tabela). No 9º nível, anda por superfícies verticais e sobre líquidos durante seu turno."
+    },
+    {
+     "level": 3,
+     "name": "Tradição Monástica",
+     "desc": "Escolha sua tradição; concede características no 3º, 6º, 11º e 17º níveis."
+    },
+    {
+     "level": 3,
+     "name": "Defletir Projéteis",
+     "desc": "Com a reação, reduz o dano de um ataque à distância que o acerte em 1d10 + mod. de Destreza + nível; se zerar, pode pegar o projétil e arremessá-lo de volta gastando 1 chi."
+    },
+    {
+     "level": 4,
+     "name": "Queda Lenta",
+     "desc": "Com a reação, reduz o dano de queda em 5 × seu nível de monge."
+    },
+    {
+     "level": 5,
+     "name": "Ataque Extra",
+     "desc": "Ataca duas vezes quando usa a ação Atacar."
+    },
+    {
+     "level": 5,
+     "name": "Ataque Atordoante",
+     "desc": "Ao acertar um ataque corpo a corpo com arma, gaste 1 chi: o alvo faz resistência de Constituição ou fica atordoado até o fim do seu próximo turno."
+    },
+    {
+     "level": 6,
+     "name": "Golpes de Chi",
+     "desc": "Seus ataques desarmados contam como mágicos para superar resistências e imunidades."
+    },
+    {
+     "level": 7,
+     "name": "Evasão",
+     "desc": "Em efeitos de resistência de Destreza para metade do dano, não sofre dano se passar e só metade se falhar."
+    },
+    {
+     "level": 7,
+     "name": "Mente Tranquila",
+     "desc": "Com uma ação, encerra um efeito que o deixa enfeitiçado ou amedrontado."
+    },
+    {
+     "level": 10,
+     "name": "Pureza Corporal",
+     "desc": "Imune a doenças e venenos."
+    },
+    {
+     "level": 13,
+     "name": "Idiomas do Sol e da Lua",
+     "desc": "Entende todos os idiomas falados, e qualquer criatura que entenda um idioma entende o que você diz."
+    },
+    {
+     "level": 14,
+     "name": "Alma de Diamante",
+     "desc": "Proficiência em todos os testes de resistência; ao falhar num, pode gastar 1 chi para rolar de novo."
+    },
+    {
+     "level": 15,
+     "name": "Corpo Atemporal",
+     "desc": "Não sofre os efeitos da velhice, não pode ser envelhecido magicamente e não precisa de comida nem água."
+    },
+    {
+     "level": 18,
+     "name": "Corpo Vazio",
+     "desc": "Gaste 4 chi para ficar invisível por 1 minuto com resistência a todo dano exceto de força; ou 8 chi para conjurar Projeção Astral sem componentes, só em você."
+    },
+    {
+     "level": 20,
+     "name": "Auto Aperfeiçoamento",
+     "desc": "Ao rolar iniciativa sem pontos de chi, recupera 4."
+    }
+   ]
+  },
+  {
+   "id": "paladino",
+   "name": "Paladino",
+   "hitDie": 10,
+   "primary": "Força e Carisma",
+   "saves": [
+    "sab",
+    "car"
+   ],
+   "armor": "Todas as armaduras e escudos",
+   "weapons": "Armas simples e marciais",
+   "tools": "",
+   "skills": {
+    "choose": 2,
+    "from": [
+     "Atletismo",
+     "Intimidação",
+     "Intuição",
+     "Medicina",
+     "Persuasão",
+     "Religião"
+    ]
+   },
+   "equipment": "Arma marcial e escudo (ou duas armas marciais), cinco azagaias (ou arma simples corpo a corpo), pacote de sacerdote ou de aventureiro, cota de malha e símbolo sagrado.",
+   "subclassLevel": 3,
+   "subclassLabel": "Juramento Sagrado",
+   "fightingStyle": 2,
+   "spellcasting": {
+    "ability": "car",
+    "type": "prepared",
+    "progression": "half",
+    "list": "Paladino",
+    "fromLevel": 2
+   },
+   "resources": [
+    {
+     "name": "Cura pelas Mãos (PV)",
+     "byLevel": [
+      5,
+      10,
+      15,
+      20,
+      25,
+      30,
+      35,
+      40,
+      45,
+      50,
+      55,
+      60,
+      65,
+      70,
+      75,
+      80,
+      85,
+      90,
+      95,
+      100
+     ]
+    },
+    {
+     "name": "Canalizar Divindade (por descanso)",
+     "byLevel": [
+      null,
+      null,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   ],
+   "features": [
+    {
+     "level": 1,
+     "name": "Sentido Divino",
+     "desc": "Com uma ação, sabe onde estão celestiais, corruptores e mortos-vivos a até 18 m sem cobertura total, e locais consagrados ou profanados. Usos: 1 + mod. de Carisma por descanso longo."
+    },
+    {
+     "level": 1,
+     "name": "Cura pelas Mãos",
+     "desc": "Tem uma reserva de cura de 5 × nível PV por descanso longo. Com uma ação, toca uma criatura e restaura PV da reserva; gastando 5 pontos, cura uma doença ou neutraliza um veneno."
+    },
+    {
+     "level": 2,
+     "name": "Estilo de Luta",
+     "desc": "Escolha um estilo: Defesa, Duelismo, Combate com Armas Grandes ou Proteção."
+    },
+    {
+     "level": 2,
+     "name": "Conjuração",
+     "desc": "Prepara magias de paladino (mod. de Carisma + metade do nível) a cada descanso longo, conjurando com Carisma e símbolo sagrado. Magias de juramento ficam sempre preparadas."
+    },
+    {
+     "level": 2,
+     "name": "Destruição Divina",
+     "desc": "Ao acertar com arma corpo a corpo, gaste um espaço de magia: +2d8 de dano radiante, +1d8 por nível de espaço acima do 1º (máximo 5d8), e +1d8 contra mortos-vivos ou corruptores."
+    },
+    {
+     "level": 3,
+     "name": "Saúde Divina",
+     "desc": "Imune a doenças."
+    },
+    {
+     "level": 3,
+     "name": "Juramento Sagrado",
+     "desc": "Escolha seu juramento; ele dá magias de juramento, Canalizar Divindade e características no 3º, 7º, 15º e 20º níveis."
+    },
+    {
+     "level": 5,
+     "name": "Ataque Extra",
+     "desc": "Ataca duas vezes quando usa a ação Atacar."
+    },
+    {
+     "level": 6,
+     "name": "Aura de Proteção",
+     "desc": "Você e aliados a até 3 m somam seu mod. de Carisma (mínimo +1) aos testes de resistência enquanto você estiver consciente. Alcance de 9 m no 18º nível."
+    },
+    {
+     "level": 10,
+     "name": "Aura da Coragem",
+     "desc": "Você e aliados a até 3 m não podem ficar amedrontados enquanto você estiver consciente (9 m no 18º)."
+    },
+    {
+     "level": 11,
+     "name": "Destruição Divina Aprimorada",
+     "desc": "Todos os seus acertos com arma corpo a corpo causam +1d8 de dano radiante."
+    },
+    {
+     "level": 14,
+     "name": "Toque Purificador",
+     "desc": "Com uma ação, encerra uma magia em você ou numa criatura voluntária que toque. Usos: mod. de Carisma (mínimo 1) por descanso longo."
+    },
+    {
+     "level": 18,
+     "name": "Aprimoramentos de Aura",
+     "desc": "O alcance das suas auras aumenta para 9 m."
+    }
+   ]
+  },
+  {
+   "id": "patrulheiro",
+   "name": "Patrulheiro",
+   "hitDie": 10,
+   "primary": "Destreza e Sabedoria",
+   "saves": [
+    "for",
+    "des"
+   ],
+   "armor": "Armaduras leves e médias, escudos",
+   "weapons": "Armas simples e marciais",
+   "tools": "",
+   "skills": {
+    "choose": 3,
+    "from": [
+     "Adestrar Animais",
+     "Atletismo",
+     "Furtividade",
+     "Intuição",
+     "Investigação",
+     "Natureza",
+     "Percepção",
+     "Sobrevivência"
+    ]
+   },
+   "equipment": "Brunea (ou armadura de couro), duas espadas curtas (ou duas armas simples corpo a corpo), pacote de explorador de masmorras ou de aventureiro, arco longo e aljava com 20 flechas.",
+   "subclassLevel": 3,
+   "subclassLabel": "Arquétipo de Patrulheiro",
+   "fightingStyle": 2,
+   "spellcasting": {
+    "ability": "sab",
+    "type": "known",
+    "progression": "half",
+    "list": "Patrulheiro",
+    "fromLevel": 2,
+    "known": [
+     0,
+     2,
+     3,
+     3,
+     4,
+     4,
+     5,
+     5,
+     6,
+     6,
+     7,
+     7,
+     8,
+     8,
+     9,
+     9,
+     10,
+     10,
+     11,
+     11
+    ]
+   },
+   "features": [
+    {
+     "level": 1,
+     "name": "Inimigo Favorito",
+     "desc": "Escolha um tipo de inimigo (ou duas raças de humanoides): vantagem em Sabedoria (Sobrevivência) para rastreá-los e em Inteligência para lembrar fatos sobre eles, além de aprender um idioma deles. Mais um tipo no 6º e no 14º níveis."
+    },
+    {
+     "level": 1,
+     "name": "Explorador Natural",
+     "desc": "Escolha um terreno favorito: dobra a proficiência em testes de Inteligência e Sabedoria ligados a ele e, ao viajar por ele, o grupo não se perde, fica alerta, se move furtivamente em ritmo normal e você encontra o dobro de comida. Mais um terreno no 6º e no 10º níveis."
+    },
+    {
+     "level": 2,
+     "name": "Estilo de Luta",
+     "desc": "Escolha um estilo: Arquearia, Defesa, Duelismo ou Combate com Duas Armas."
+    },
+    {
+     "level": 2,
+     "name": "Conjuração",
+     "desc": "Conhece magias de patrulheiro e as conjura com Sabedoria. Pode trocar uma magia conhecida ao subir de nível."
+    },
+    {
+     "level": 3,
+     "name": "Arquétipo de Patrulheiro",
+     "desc": "Escolha seu arquétipo; concede características no 3º, 7º, 11º e 15º níveis."
+    },
+    {
+     "level": 3,
+     "name": "Prontidão Primitiva",
+     "desc": "Gastando um espaço de magia e 1 minuto, descobre se há certos tipos de criaturas (aberrações, celestiais, dragões etc.) a até 1,5 km (9 km no terreno favorito)."
+    },
+    {
+     "level": 5,
+     "name": "Ataque Extra",
+     "desc": "Ataca duas vezes quando usa a ação Atacar."
+    },
+    {
+     "level": 8,
+     "name": "Caminho da Floresta",
+     "desc": "Terreno difícil não mágico não custa movimento extra, e plantas não mágicas não o atrasam nem ferem. Vantagem em resistências contra plantas mágicas que impedem o movimento."
+    },
+    {
+     "level": 10,
+     "name": "Mimetismo",
+     "desc": "Com 1 minuto de camuflagem, ganha +10 em Furtividade enquanto ficar parado encostado numa superfície sólida."
+    },
+    {
+     "level": 14,
+     "name": "Desaparecer",
+     "desc": "Pode usar Esconder como ação bônus e não pode ser rastreado por meios não mágicos, a menos que queira."
+    },
+    {
+     "level": 18,
+     "name": "Sentidos Selvagens",
+     "desc": "Não tem desvantagem para atacar criaturas que não vê e sabe onde estão as invisíveis a até 9 m que não estejam escondidas."
+    },
+    {
+     "level": 20,
+     "name": "Matador de Inimigos",
+     "desc": "Uma vez por turno, soma seu mod. de Sabedoria a uma jogada de ataque ou de dano contra um inimigo favorito."
+    }
+   ]
+  }
+ ],
+ "subclasses": [
+  {
+   "id": "caminho-furioso",
+   "classId": "barbaro",
+   "name": "Caminho do Furioso",
+   "features": [
+    {
+     "level": 3,
+     "name": "Frenesi",
+     "desc": "Ao entrar em fúria, pode entrar em frenesi: até a fúria acabar, faz um ataque corpo a corpo como ação bônus em cada turno. Ao terminar, sofre um nível de exaustão."
+    },
+    {
+     "level": 6,
+     "name": "Fúria Inconsciente",
+     "desc": "Não pode ser enfeitiçado nem amedrontado enquanto está em fúria; efeitos desse tipo ficam suspensos durante a fúria."
+    },
+    {
+     "level": 10,
+     "name": "Presença Intimidante",
+     "desc": "Com uma ação, assusta uma criatura a até 9 m: resistência de Sabedoria (CD 8 + proficiência + Carisma) ou fica amedrontada até o fim do seu próximo turno; pode estender gastando a ação a cada turno."
+    },
+    {
+     "level": 14,
+     "name": "Retaliação",
+     "desc": "Quando uma criatura a até 1,5 m causa dano a você, pode usar a reação para atacá-la corpo a corpo."
+    }
+   ]
+  },
+  {
+   "id": "colegio-conhecimento",
+   "classId": "bardo",
+   "name": "Colégio do Conhecimento",
+   "features": [
+    {
+     "level": 3,
+     "name": "Proficiência Adicional",
+     "desc": "Proficiência em três perícias à sua escolha."
+    },
+    {
+     "level": 3,
+     "name": "Palavras de Interrupção",
+     "desc": "Com a reação, gasta uma Inspiração de Bardo para subtrair o dado de uma jogada de ataque, teste de habilidade ou de dano de uma criatura a até 18 m."
+    },
+    {
+     "level": 6,
+     "name": "Segredos Mágicos Adicionais",
+     "desc": "Aprende duas magias de qualquer classe, que contam como magias de bardo."
+    },
+    {
+     "level": 14,
+     "name": "Perícia Inigualável",
+     "desc": "Ao fazer um teste de habilidade, pode gastar uma Inspiração de Bardo e somar o dado ao resultado."
+    }
+   ]
+  },
+  {
+   "id": "corruptor",
+   "classId": "bruxo",
+   "name": "O Corruptor",
+   "expandedSpells": {
+    "1": [
+     "Mãos Flamejantes",
+     "Comando"
+    ],
+    "2": [
+     "Cegueira/Surdez",
+     "Raio Ardente"
+    ],
+    "3": [
+     "Bola de Fogo",
+     "Névoa Fétida"
+    ],
+    "4": [
+     "Escudo de Fogo",
+     "Muralha de Fogo"
+    ],
+    "5": [
+     "Coluna de Chamas",
+     "Consagrar"
+    ]
+   },
+   "features": [
+    {
+     "level": 1,
+     "name": "Lista de Magia Expandida",
+     "desc": "Mãos Flamejantes, Comando, Cegueira/Surdez, Raio Ardente, Bola de Fogo, Névoa Fétida, Escudo de Fogo, Muralha de Fogo, Coluna de Chamas e Consagrar passam a ser opções da sua lista de bruxo."
+    },
+    {
+     "level": 1,
+     "name": "Bênção do Obscuro",
+     "desc": "Ao reduzir uma criatura hostil a 0 PV, ganha PV temporários iguais ao mod. de Carisma + nível de bruxo (mínimo 1)."
+    },
+    {
+     "level": 6,
+     "name": "Sorte do Próprio Obscuro",
+     "desc": "Soma 1d10 a um teste de habilidade ou de resistência depois de rolar. Uma vez por descanso curto ou longo."
+    },
+    {
+     "level": 10,
+     "name": "Resistência Demoníaca",
+     "desc": "Ao terminar um descanso, escolha um tipo de dano: tem resistência a ele até escolher outro (exceto dano mágico ou de armas de prata)."
+    },
+    {
+     "level": 14,
+     "name": "Lançar no Inferno",
+     "desc": "Ao acertar um ataque, envia o alvo aos planos inferiores até o fim do seu próximo turno; ao voltar, se não for corruptor, sofre 10d10 de dano psíquico. Uma vez por descanso longo."
+    }
+   ]
+  },
+  {
+   "id": "dominio-vida",
+   "classId": "clerigo",
+   "name": "Domínio da Vida",
+   "spells": {
+    "1": [
+     "Bênção",
+     "Curar Ferimentos"
+    ],
+    "3": [
+     "Restauração Menor",
+     "Arma Espiritual"
+    ],
+    "5": [
+     "Sinal de Esperança",
+     "Revivificar"
+    ],
+    "7": [
+     "Proteção contra a Morte",
+     "Guardião da Fé"
+    ],
+    "9": [
+     "Curar Ferimentos em Massa",
+     "Reviver os Mortos"
+    ]
+   },
+   "features": [
+    {
+     "level": 1,
+     "name": "Proficiência Adicional",
+     "desc": "Proficiência com armaduras pesadas."
+    },
+    {
+     "level": 1,
+     "name": "Discípulo da Vida",
+     "desc": "Magias de cura de 1º nível ou mais restauram PV extras iguais a 2 + nível da magia."
+    },
+    {
+     "level": 2,
+     "name": "Canalizar Divindade: Preservar a Vida",
+     "desc": "Distribui PV iguais a 5 × nível de clérigo entre criaturas a até 9 m, sem levar nenhuma acima da metade do máximo de PV."
+    },
+    {
+     "level": 6,
+     "name": "Curandeiro Abençoado",
+     "desc": "Ao conjurar uma magia de cura de 1º nível ou mais em outra criatura, você recupera 2 + nível da magia em PV."
+    },
+    {
+     "level": 8,
+     "name": "Golpe Divino",
+     "desc": "Uma vez por turno, ao acertar com arma, causa +1d8 de dano radiante (2d8 no 14º nível)."
+    },
+    {
+     "level": 17,
+     "name": "Cura Suprema",
+     "desc": "Suas magias de cura usam o valor máximo de cada dado em vez de rolar."
+    }
+   ]
+  },
+  {
+   "id": "circulo-terra",
+   "classId": "druida",
+   "name": "Círculo da Terra",
+   "features": [
+    {
+     "level": 2,
+     "name": "Truque Adicional",
+     "desc": "Aprende um truque de druida extra."
+    },
+    {
+     "level": 2,
+     "name": "Recuperação Natural",
+     "desc": "Num descanso curto, recupera espaços de magia com níveis somados até metade do nível de druida (nenhum de 6º ou mais). Uma vez por descanso longo."
+    },
+    {
+     "level": 3,
+     "name": "Magias de Círculo",
+     "desc": "Escolha um terreno (Ártico, Costa, Deserto, Floresta, Montanha, Pântano, Planície ou Subterrâneo): ganha duas magias sempre preparadas dele no 3º, 5º, 7º e 9º níveis."
+    },
+    {
+     "level": 6,
+     "name": "Caminho da Floresta",
+     "desc": "Terreno difícil não mágico não custa movimento extra e plantas não mágicas não o atrasam nem ferem; vantagem em resistências contra plantas mágicas que impedem movimento."
+    },
+    {
+     "level": 10,
+     "name": "Proteção Natural",
+     "desc": "Não pode ser enfeitiçado nem amedrontado por elementais ou fadas e é imune a veneno e doenças."
+    },
+    {
+     "level": 14,
+     "name": "Santuário Natural",
+     "desc": "Bestas e plantas que queiram atacá-lo fazem resistência de Sabedoria; se falharem, escolhem outro alvo ou perdem o ataque."
+    }
+   ]
+  },
+  {
+   "id": "linhagem-draconica",
+   "classId": "feiticeiro",
+   "name": "Linhagem Dracônica",
+   "unarmoredBase": 13,
+   "hpPerLevel": 1,
+   "features": [
+    {
+     "level": 1,
+     "name": "Ancestral Dracônico",
+     "desc": "Escolha um tipo de dragão (que define um tipo de dano). Fala Dracônico e dobra a proficiência em testes de Carisma ao interagir com dragões."
+    },
+    {
+     "level": 1,
+     "name": "Resiliência Dracônica",
+     "desc": "Seu máximo de PV aumenta em 1 por nível de feiticeiro, e sem armadura sua CA é 13 + mod. de Destreza (já calculado na ficha)."
+    },
+    {
+     "level": 6,
+     "name": "Afinidade Elemental",
+     "desc": "Ao conjurar uma magia que causa o dano do seu ancestral, soma o mod. de Carisma a uma jogada de dano dela; pode gastar 1 ponto de feitiçaria para ganhar resistência a esse tipo por 1 hora."
+    },
+    {
+     "level": 14,
+     "name": "Asas de Dragão",
+     "desc": "Com uma ação bônus, faz surgir asas e ganha deslocamento de voo igual ao de caminhada."
+    },
+    {
+     "level": 18,
+     "name": "Presença Dracônica",
+     "desc": "Gastando 5 pontos de feitiçaria, emana uma aura de 18 m por 1 minuto (concentração): criaturas hostis fazem resistência de Sabedoria ou ficam enfeitiçadas ou amedrontadas (à sua escolha)."
+    }
+   ]
+  },
+  {
+   "id": "campeao",
+   "classId": "guerreiro",
+   "name": "Campeão",
+   "features": [
+    {
+     "level": 3,
+     "name": "Crítico Aprimorado",
+     "desc": "Seus ataques com arma fazem crítico com 19 ou 20 no d20."
+    },
+    {
+     "level": 7,
+     "name": "Atletismo Extraordinário",
+     "desc": "Soma metade da proficiência a testes de Força, Destreza e Constituição sem proficiência, e saltos com corrida aumentam em metros iguais ao mod. de Força × 0,3."
+    },
+    {
+     "level": 10,
+     "name": "Estilo de Luta Adicional",
+     "desc": "Escolhe um segundo Estilo de Luta."
+    },
+    {
+     "level": 15,
+     "name": "Crítico Superior",
+     "desc": "Seus ataques com arma fazem crítico com 18 a 20 no d20."
+    },
+    {
+     "level": 18,
+     "name": "Sobrevivente",
+     "desc": "No início de cada turno, se tiver PV acima de 0 e no máximo metade do total, recupera 5 + mod. de Constituição em PV."
+    }
+   ]
+  },
+  {
+   "id": "ladrao",
+   "classId": "ladino",
+   "name": "Ladrão",
+   "features": [
+    {
+     "level": 3,
+     "name": "Mãos Rápidas",
+     "desc": "A Ação Ardilosa também permite Prestidigitação, usar ferramentas de ladrão ou a ação Usar um Objeto."
+    },
+    {
+     "level": 3,
+     "name": "Andarilho de Telhados",
+     "desc": "Escalar não custa movimento extra e saltos com corrida aumentam em metros iguais ao mod. de Destreza × 0,3."
+    },
+    {
+     "level": 9,
+     "name": "Furtividade Suprema",
+     "desc": "Vantagem em Furtividade se mover no máximo metade do deslocamento no turno."
+    },
+    {
+     "level": 13,
+     "name": "Usar Instrumento Mágico",
+     "desc": "Ignora requisitos de classe, raça e nível para usar itens mágicos."
+    },
+    {
+     "level": 17,
+     "name": "Reflexos de Ladrão",
+     "desc": "Na primeira rodada de combate, tem dois turnos: o normal e outro com iniciativa −10 (não funciona se surpreendido)."
+    }
+   ]
+  },
+  {
+   "id": "escola-evocacao",
+   "classId": "mago",
+   "name": "Escola de Evocação",
+   "features": [
+    {
+     "level": 2,
+     "name": "Evocação Instruída",
+     "desc": "Copiar magias de evocação custa metade do ouro e do tempo."
+    },
+    {
+     "level": 2,
+     "name": "Esculpir Magias",
+     "desc": "Ao conjurar uma evocação de área, escolha até 1 + nível da magia criaturas: elas passam automaticamente na resistência e não sofrem dano onde sofreriam metade."
+    },
+    {
+     "level": 6,
+     "name": "Truque Potente",
+     "desc": "Truques de dano com resistência causam metade do dano mesmo quando o alvo passa."
+    },
+    {
+     "level": 10,
+     "name": "Evocação Potencializada",
+     "desc": "Soma o mod. de Inteligência a uma jogada de dano de magias de evocação de mago."
+    },
+    {
+     "level": 14,
+     "name": "Sobrecarga",
+     "desc": "Causa dano máximo com uma magia de 5º nível ou menor. Usos repetidos antes do descanso longo causam dano necrótico crescente em você."
+    }
+   ]
+  },
+  {
+   "id": "caminho-mao-aberta",
+   "classId": "monge",
+   "name": "Caminho da Mão Aberta",
+   "features": [
+    {
+     "level": 3,
+     "name": "Técnica da Mão Aberta",
+     "desc": "Ao acertar com a Rajada de Golpes, impõe um efeito: o alvo cai (resistência de Destreza), é empurrado 4,5 m (resistência de Força) ou não pode usar reações até o fim do seu próximo turno."
+    },
+    {
+     "level": 6,
+     "name": "Integridade Corporal",
+     "desc": "Com uma ação, recupera PV iguais a 3 × nível de monge. Uma vez por descanso longo."
+    },
+    {
+     "level": 11,
+     "name": "Tranquilidade",
+     "desc": "Ao fim de um descanso longo, ganha o efeito da magia Santuário até o próximo descanso longo (CD 8 + Sabedoria + proficiência)."
+    },
+    {
+     "level": 17,
+     "name": "Palma Vibrante",
+     "desc": "Ao acertar desarmado, gaste 3 chi para criar vibrações letais; depois, com uma ação, o alvo faz resistência de Constituição: cai a 0 PV se falhar ou sofre 10d10 de dano necrótico se passar."
+    }
+   ]
+  },
+  {
+   "id": "juramento-devocao",
+   "classId": "paladino",
+   "name": "Juramento de Devoção",
+   "spells": {
+    "3": [
+     "Proteção contra o Bem e Mal",
+     "Santuário"
+    ],
+    "5": [
+     "Restauração Menor",
+     "Zona da Verdade"
+    ],
+    "9": [
+     "Sinal de Esperança",
+     "Dissipar Magia"
+    ],
+    "13": [
+     "Movimentação Livre",
+     "Guardião da Fé"
+    ],
+    "17": [
+     "Comunhão",
+     "Coluna de Chamas"
+    ]
+   },
+   "features": [
+    {
+     "level": 3,
+     "name": "Canalizar Divindade",
+     "desc": "Arma Sagrada (por 1 minuto, soma o mod. de Carisma nas jogadas de ataque com a arma, que emite luz e conta como mágica) ou Expulsar o Profano (corruptores e mortos-vivos a até 9 m fazem resistência de Sabedoria ou ficam expulsos)."
+    },
+    {
+     "level": 7,
+     "name": "Aura de Devoção",
+     "desc": "Você e aliados a até 3 m não podem ser enfeitiçados enquanto você estiver consciente (9 m no 18º)."
+    },
+    {
+     "level": 15,
+     "name": "Pureza de Espírito",
+     "desc": "Fica sempre sob o efeito de Proteção contra o Bem e Mal."
+    },
+    {
+     "level": 20,
+     "name": "Halo Sagrado",
+     "desc": "Com uma ação, emite luz solar por 1 minuto: inimigos que começam o turno na luz sofrem 10 de dano radiante, e você tem vantagem em resistências contra magias de corruptores e mortos-vivos. Uma vez por descanso longo."
+    }
+   ]
+  },
+  {
+   "id": "cacador",
+   "classId": "patrulheiro",
+   "name": "Caçador",
+   "features": [
+    {
+     "level": 3,
+     "name": "Presa do Caçador",
+     "desc": "Escolha: Assassino de Colossos (+1d8 de dano uma vez por turno em alvo ferido), Matador de Gigantes (reação para atacar criatura Grande ou maior que o atacou) ou Destruidor de Hordas (ataque extra contra outra criatura a 1,5 m do alvo)."
+    },
+    {
+     "level": 7,
+     "name": "Táticas Defensivas",
+     "desc": "Escolha: Escapar da Horda (ataques de oportunidade contra você têm desvantagem), Defesa Contra Ataques Múltiplos (+4 de CA contra a mesma criatura após o primeiro acerto dela) ou Vontade de Aço (vantagem contra ficar amedrontado)."
+    },
+    {
+     "level": 11,
+     "name": "Ataque Múltiplo",
+     "desc": "Escolha: Saraivada (ataque à distância contra todas as criaturas a 3 m de um ponto) ou Ataque Giratório (ataque corpo a corpo contra todas as criaturas a 1,5 m)."
+    },
+    {
+     "level": 15,
+     "name": "Defesa de Caçador Superior",
+     "desc": "Escolha: Evasão, Manter-se Contra a Maré (redireciona um ataque que errou para outra criatura) ou Esquiva Sobrenatural (reação para reduzir o dano de um ataque à metade)."
+    }
+   ]
+  }
+ ]
+}

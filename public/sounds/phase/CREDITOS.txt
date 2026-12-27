@@ -1,0 +1,37 @@
+Sons da transformação dos monstros. Todas as gravações são CC0 1.0 (domínio público): https://creativecommons.org/publicdomain/zero/1.0/
+Cortadas, misturadas e convertidas para mono, 32 kHz.
+
+brasas.wav: "Dark Whoosh", de The-Sacha-Rush - https://freesound.org/s/657795/
+brasas.wav: "JM_FX_Boom 01a.wav", de Julien_Matthey - https://freesound.org/s/201571/
+brasas.wav: "Short-Fireball-Woosh.flac", de wjl - https://freesound.org/s/267887/
+draconico.wav: "Dark Whoosh", de The-Sacha-Rush - https://freesound.org/s/657795/
+draconico.wav: "JM_FX_Boom 01a.wav", de Julien_Matthey - https://freesound.org/s/201571/
+draconico.wav: "Short-Fireball-Woosh.flac", de wjl - https://freesound.org/s/267887/
+draconico.wav: "DRAGON_ROAR.wav", de JoelAudio - https://freesound.org/s/85568/
+sombrio.wav: "Dark Whoosh", de The-Sacha-Rush - https://freesound.org/s/657795/
+sombrio.wav: "JM_FX_Boom 01a.wav", de Julien_Matthey - https://freesound.org/s/201571/
+sombrio.wav: "Nazgul Scream 1.wav", de J.R.Mythical - https://freesound.org/s/563689/
+cosmico.wav: "Dark Whoosh", de The-Sacha-Rush - https://freesound.org/s/657795/
+cosmico.wav: "JM_FX_Boom 01a.wav", de Julien_Matthey - https://freesound.org/s/201571/
+cosmico.wav: "Long howl) whale and monster.wav", de J.R.Mythical - https://freesound.org/s/563690/
+gelido.wav: "ice_cracking_01.flac", de wwstudioswastaken - https://freesound.org/s/624163/
+gelido.wav: "Bottle Shattering.wav", de spookymodem - https://freesound.org/s/202093/
+gelido.wav: "Breaking ice - medium 2", de Aurelon - https://freesound.org/s/422625/
+gelido.wav: "FX - Swoosh - Low Pitch", de bolkmar - https://freesound.org/s/475135/
+gelido.wav: "Cinematic Low Pitch Impact", de Jofae - https://freesound.org/s/408141/
+gelido.wav: "Powerful impact", de nicorico_120 - https://freesound.org/s/855910/
+tempestade.wav: "ELECTRIC_ZAP_001.wav", de JoelAudio - https://freesound.org/s/136542/
+tempestade.wav: "ELECTRIC LONG BOOMY PUNCH", de ROHHSADOTCOM - https://freesound.org/s/826215/
+tempestade.wav: "Thunder Clap", de roboroo - https://freesound.org/s/436790/
+tempestade.wav: "FX - Swoosh - Low Pitch", de bolkmar - https://freesound.org/s/475135/
+celestial.wav: "Metallic Slam (Anvil)", de OOF9 - https://freesound.org/s/841804/
+celestial.wav: "Short Choir", de Breviceps - https://freesound.org/s/444491/
+celestial.wav: "FX - Swoosh - Low Pitch", de bolkmar - https://freesound.org/s/475135/
+celestial.wav: "Cinematic Low Pitch Impact", de Jofae - https://freesound.org/s/408141/
+celestial.wav: "Powerful impact", de nicorico_120 - https://freesound.org/s/855910/
+mortovivo.wav: "Dark Whoosh", de The-Sacha-Rush - https://freesound.org/s/657795/
+mortovivo.wav: "JM_FX_Boom 01a.wav", de Julien_Matthey - https://freesound.org/s/201571/
+mortovivo.wav: "Deep Monster Growl", de uagadugu - https://freesound.org/s/222523/
+titan.wav: "Dark Whoosh", de The-Sacha-Rush - https://freesound.org/s/657795/
+titan.wav: "JM_FX_Boom 01a.wav", de Julien_Matthey - https://freesound.org/s/201571/
+titan.wav: "inception-sound.wav", de mikobuntu - https://freesound.org/s/255107/

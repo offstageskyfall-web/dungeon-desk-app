@@ -1,0 +1,76 @@
+{
+  "name": "mesa-do-mestre",
+  "version": "0.1.98",
+  "description": "Dungeon Desk: gerenciador de campanhas e mesa virtual para mestres de RPG, compatível com a quinta edição",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "server": "node server/standalone.js",
+    "assets": "node scripts/build-assets.js",
+    "dist": "electron-builder --win",
+    "release": "node scripts/release.js",
+    "release:retry": "node scripts/release.js --retry"
+  },
+  "build": {
+    "appId": "com.mesadomestre.app",
+    "productName": "Dungeon Desk",
+    "win": {
+      "target": "nsis",
+      "icon": "build/icon.ico"
+    },
+    "extraResources": [
+      {
+        "from": "bin",
+        "to": "bin",
+        "filter": [
+          "cloudflared.exe"
+        ]
+      }
+    ],
+    "files": [
+      "main.js",
+      "server/**",
+      "public/**",
+      "package.json",
+      "CREDITOS.md",
+      "LICENSE",
+      "google-oauth.json"
+    ],
+    "publish": {
+      "provider": "github",
+      "owner": "offstageskyfall-web",
+      "repo": "dungeon-desk-releases",
+      "releaseType": "release"
+    },
+    "nsis": {
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "shortcutName": "Dungeon Desk"
+    }
+  },
+  "dependencies": {
+    "electron-updater": "^6.3.9",
+    "express": "^4.21.2",
+    "selfsigned": "^2.4.1",
+    "socket.io": "^4.8.1",
+    "three": "^0.160.0"
+  },
+  "devDependencies": {
+    "@fontsource/alegreya-sans": "^5.3.0",
+    "@fontsource/alegreya-sc": "^5.3.0",
+    "@fontsource/roboto": "^5.3.0",
+    "@fontsource/roboto-condensed": "^5.3.0",
+    "@iconify-json/game-icons": "^1.2.4",
+    "cannon-es": "^0.20.0",
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8",
+    "lucide-static": "^1.72.0",
+    "pdfjs-dist": "^4.10.38"
+  },
+  "license": "GPL-3.0-only",
+  "author": "offstageskyfall-web",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/offstageskyfall-web/dungeon-desk-app.git"
+  }
+}
