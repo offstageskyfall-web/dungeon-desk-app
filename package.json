@@ -1,6 +1,6 @@
 {
   "name": "mesa-do-mestre",
-  "version": "0.1.100",
+  "version": "0.1.101",
   "description": "Dungeon Desk: gerenciador de campanhas e mesa virtual para mestres de RPG, compatível com a quinta edição",
   "main": "main.js",
   "scripts": {

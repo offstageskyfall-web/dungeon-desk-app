@@ -118,23 +118,168 @@ export const badgeOf = (t, gs, z) => {
   const r = 11 / z;
   return { x: t.x * gs + Math.min(r, (t.w * gs) / 2), y: t.y * gs + Math.min(r, (t.h * gs) / 2), r };
 };
+// O que se repete em todo quadro (círculo de runas, fosso, selo e nome) é desenhado uma vez só e guardado como imagem:
+// redesenhar tudo, traço por traço, deixava lento o mapa com muitas armadilhas.
+const stamps = new Map();
+const STAMP_MAX = 400;
+function stamp(key, w, h, draw) {
+  let c = stamps.get(key);
+  if (c) return c;
+  if (stamps.size >= STAMP_MAX) stamps.delete(stamps.keys().next().value); // a mais antiga sai
+  c = document.createElement('canvas');
+  c.width = Math.max(1, Math.ceil(w));
+  c.height = Math.max(1, Math.ceil(h));
+  draw(c.getContext('2d'), c);
+  stamps.set(key, c);
+  return c;
+}
+// marca maior que isto é desenhada direto: cabem poucas na tela e a imagem pesaria na memória
+const BIG = 256;
+const stepFor = (px) => (px > BIG ? 0 : Math.max(8, Math.ceil(px)));
+// `k`: pixels da tela por unidade do mapa
+function glyphMark(ctx, k, cx, cy, R, color, alpha) {
+  const S = R * 2.04;
+  const px = stepFor(S * k);
+  if (!px) return drawGlyph(ctx, cx, cy, R, color, alpha);
+  const im = stamp(`g|${color}|${R}|${px}`, px, px, (x) => {
+    x.scale(px / S, px / S);
+    drawGlyph(x, S / 2, S / 2, R, color, 1);
+  });
+  const old = ctx.globalAlpha;
+  ctx.globalAlpha = old * alpha;
+  ctx.drawImage(im, cx - S / 2, cy - S / 2, S, S);
+  ctx.globalAlpha = old;
+}
+function pitMark(ctx, k, x, y, w, h) {
+  const px = stepFor(Math.max(w, h) * k);
+  if (!px) return drawPit(ctx, x, y, w, h, 1);
+  const q = px / Math.max(w, h);
+  const im = stamp(`p|${w}|${h}|${px}`, w * q, h * q, (c) => {
+    c.scale(q, q);
+    drawPit(c, 0, 0, w, h, 1);
+  });
+  ctx.drawImage(im, x, y, w, h);
+}
+// selo e nome têm tamanho fixo na tela: saem no pixel exato, sem borrar
+function blit(ctx, im, x, y) {
+  ctx.save();
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.drawImage(im, Math.round(x), Math.round(y));
+  ctx.restore();
+}
+function badgeMark(name, ic, col, ring, d) {
+  const S = 26 * d;
+  return stamp(`b|${name}|${col}|${ring}|${d}`, S, S, (x) => {
+    x.scale(d, d);
+    x.beginPath();
+    x.arc(13, 13, 11, 0, TAU);
+    x.fillStyle = '#12171b';
+    x.fill();
+    x.lineWidth = 2;
+    x.strokeStyle = ring;
+    x.stroke();
+    x.drawImage(ic, 13 - 6.6, 13 - 6.6, 13.2, 13.2);
+  });
+}
+const FONT = "700 11px 'Roboto Condensed', Segoe UI, sans-serif";
+let fontsOn = false;
+let artVer = 0; // muda quando um ícone ou a letra termina de carregar
+function labelMark(map, label, armed, d) {
+  if (!fontsOn && document.fonts) {
+    // a letra do app chegou depois do primeiro desenho: refaz os nomes com ela
+    fontsOn = true;
+    document.fonts.addEventListener('loadingdone', () => {
+      for (const k of [...stamps.keys()]) if (k[0] === 'n') stamps.delete(k);
+      artVer++;
+      map.dirty = true;
+    });
+  }
+  const key = `n|${armed ? 1 : 0}|${d}|${label}`;
+  if (stamps.has(key)) return stamps.get(key);
+  const m = document.createElement('canvas').getContext('2d');
+  m.font = FONT;
+  const tw = m.measureText(label).width;
+  return stamp(key, (tw + 8) * d, 14.85 * d, (x, c) => {
+    x.scale(d, d);
+    x.fillStyle = 'rgba(12,14,16,0.82)';
+    x.fillRect(0, 0, c.width / d, c.height / d);
+    x.font = FONT;
+    x.textAlign = 'center';
+    x.textBaseline = 'top';
+    x.fillStyle = armed ? '#fff' : '#aab2b8';
+    x.fillText(label, tw / 2 + 4, 1);
+  });
+}
+// Mapa cheio: a camada inteira das armadilhas fica pronta numa imagem um pouco maior que a tela. Arrastar o mapa,
+// mover um token ou uma luz tremulando só a colam de novo; ela é refeita se o zoom ou alguma armadilha mudar.
+// Com o zoom em movimento, a mesma imagem é esticada por um instante (no máximo ZOOM_MS) antes de sair nítida outra vez.
+const LAYER_MIN = 12;
+const PAD = 240;
+const ZOOM_MS = 120;
 export function drawTraps(map, ctx, gs) {
   const list = map.table.traps || [];
-  if (!list.length) return;
+  if (list.length < LAYER_MIN) {
+    map.trapLayer = null;
+    return list.length ? paintTraps(map, ctx, gs) : undefined;
+  }
+  const m = ctx.getTransform();
+  const [w, h] = [ctx.canvas.width + PAD * 2, ctx.canvas.height + PAD * 2];
+  const gmView = map.opts.isGM && !map.gmPreview;
+  let key = [w, h, gs, gmView, map.hoverTrap, artVer].join();
+  for (const t of list) key += `;${t.id},${t.x},${t.y},${t.w},${t.h},${t.fx},${t.glyph},${t.armed},${t.revealed},${t.area},${t.radius},${t.dir},${t.name},${map.layerHidden(t.layer)}`;
+  let L = map.trapLayer;
+  if (L && L.key === key && L.a !== m.a) {
+    const q = m.a / L.a;
+    const x0 = m.e - (L.e + PAD) * q;
+    const y0 = m.f - (L.f + PAD) * q;
+    if (performance.now() - L.at < ZOOM_MS && q > 0.7 && q < 1.4 && x0 <= 0 && y0 <= 0 && x0 + w * q >= ctx.canvas.width && y0 + h * q >= ctx.canvas.height) {
+      ctx.save();
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.drawImage(L.cv, x0, y0, w * q, h * q);
+      ctx.restore();
+      map.trapLate = map.trapLate || setTimeout(() => ((map.trapLate = 0), (map.dirty = true)), ZOOM_MS); // o quadro nítido
+      return;
+    }
+  }
+  let dx = L ? Math.round(m.e - L.e) : 0;
+  let dy = L ? Math.round(m.f - L.f) : 0;
+  if (!L || L.key !== key || L.a !== m.a || Math.abs(dx) > PAD || Math.abs(dy) > PAD) {
+    if (!L) L = map.trapLayer = { cv: document.createElement('canvas') };
+    if (L.cv.width !== w || L.cv.height !== h) Object.assign(L.cv, { width: w, height: h });
+    const x = L.cv.getContext('2d');
+    x.setTransform(1, 0, 0, 1, 0, 0);
+    x.clearRect(0, 0, w, h);
+    x.setTransform(m.a, 0, 0, m.d, m.e + PAD, m.f + PAD);
+    paintTraps(map, x, gs);
+    Object.assign(L, { key, a: m.a, e: m.e, f: m.f, at: performance.now() });
+    dx = dy = 0;
+  }
+  blit(ctx, L.cv, dx - PAD, dy - PAD);
+}
+function paintTraps(map, ctx, gs) {
+  const list = map.table.traps;
   const z = map.view.zoom;
   const gmView = map.opts.isGM && !map.gmPreview;
+  const m = ctx.getTransform();
+  const k = m.a; // pixels da tela por unidade do mapa
+  const d = Math.round((k / z) * 1000) / 1000; // pixels da tela por pixel do CSS
+  const W = ctx.canvas.width;
+  const H = ctx.canvas.height;
+  // aparece na tela? (retângulo do mapa, com uma folga em pixels)
+  const onScreen = (x0, y0, x1, y1, pad = 4) => x1 * k + m.e > -pad && y1 * k + m.f > -pad && x0 * k + m.e < W + pad && y0 * k + m.f < H + pad;
   for (const t of list) {
     if (map.layerHidden(t.layer) || (!gmView && !t.revealed)) continue;
     const inf = trapInfo(t.fx);
     const [x, y, w, h] = [t.x * gs, t.y * gs, t.w * gs, t.h * gs];
     const cx = x + w / 2;
     const cy = y + h / 2;
-    ctx.save();
     if (!gmView) {
+      if (!onScreen(x, y, x + w, y + h)) continue;
       // marca discreta no chão
+      ctx.save();
       ctx.globalAlpha = t.armed ? 0.7 : 0.4;
-      if (hasGlyph(t)) drawGlyph(ctx, cx, cy, Math.min(w, h) / 2, inf.color, 1);
-      else if (t.fx === 'pit') drawPit(ctx, x, y, w, h, 1);
+      if (hasGlyph(t)) glyphMark(ctx, k, cx, cy, Math.min(w, h) / 2, inf.color, 1);
+      else if (t.fx === 'pit') pitMark(ctx, k, x, y, w, h);
       else {
         ctx.strokeStyle = inf.color;
         ctx.lineWidth = Math.max(1.5 / z, gs * 0.03);
@@ -145,64 +290,73 @@ export function drawTraps(map, ctx, gs) {
       continue;
     }
     const col = t.armed ? inf.color : '#8b949b';
-    ctx.globalAlpha = t.armed ? 1 : 0.6;
-    ctx.fillStyle = col + '2b';
-    ctx.fillRect(x, y, w, h);
-    if (hasGlyph(t)) drawGlyph(ctx, cx, cy, Math.min(w, h) / 2, col, 0.6);
-    ctx.strokeStyle = col;
-    ctx.lineWidth = 2 / z;
-    ctx.setLineDash(t.armed ? [7 / z, 4 / z] : [2 / z, 5 / z]);
-    ctx.strokeRect(x, y, w, h);
-    if (t.area === 'radius') {
-      ctx.globalAlpha *= 0.65;
-      ctx.lineWidth = 1.5 / z;
-      ctx.beginPath();
-      ctx.arc(cx, cy, (t.radius / 1.5) * gs, 0, TAU);
-      ctx.stroke();
+    // até onde vão o raio e a seta dos projéteis
+    const far = Math.max(t.area === 'radius' ? (t.radius / 1.5) * gs : 0, inf.shot ? Math.max(w, h) / 2 + gs * 0.75 : 0);
+    if (onScreen(Math.min(x, cx - far), Math.min(y, cy - far), Math.max(x + w, cx + far), Math.max(y + h, cy + far))) {
+      ctx.save();
       ctx.globalAlpha = t.armed ? 1 : 0.6;
-    }
-    ctx.setLineDash([]);
-    if (inf.shot) {
-      // de onde vêm os projéteis
-      const a = (t.dir * Math.PI) / 180;
-      const d = Math.max(w, h) / 2 + gs * 0.75;
-      const [ax, ay] = [cx + Math.cos(a) * d, cy + Math.sin(a) * d];
-      const [bx, by] = [cx + Math.cos(a) * gs * 0.15, cy + Math.sin(a) * gs * 0.15];
-      const hd = gs * 0.16;
-      ctx.lineWidth = 2.5 / z;
-      ctx.beginPath();
-      ctx.moveTo(ax, ay);
-      ctx.lineTo(bx, by);
-      ctx.lineTo(bx + Math.cos(a + 0.6) * hd, by + Math.sin(a + 0.6) * hd);
-      ctx.moveTo(bx, by);
-      ctx.lineTo(bx + Math.cos(a - 0.6) * hd, by + Math.sin(a - 0.6) * hd);
-      ctx.stroke();
+      ctx.fillStyle = col + '2b';
+      ctx.fillRect(x, y, w, h);
+      if (hasGlyph(t)) glyphMark(ctx, k, cx, cy, Math.min(w, h) / 2, col, 0.6);
+      ctx.strokeStyle = col;
+      ctx.lineWidth = 2 / z;
+      ctx.setLineDash(t.armed ? [7 / z, 4 / z] : [2 / z, 5 / z]);
+      ctx.strokeRect(x, y, w, h);
+      if (t.area === 'radius') {
+        ctx.globalAlpha *= 0.65;
+        ctx.lineWidth = 1.5 / z;
+        ctx.beginPath();
+        ctx.arc(cx, cy, (t.radius / 1.5) * gs, 0, TAU);
+        ctx.stroke();
+        ctx.globalAlpha = t.armed ? 1 : 0.6;
+      }
+      ctx.setLineDash([]);
+      if (inf.shot) {
+        // de onde vêm os projéteis
+        const a = (t.dir * Math.PI) / 180;
+        const dd = Math.max(w, h) / 2 + gs * 0.75;
+        const [ax, ay] = [cx + Math.cos(a) * dd, cy + Math.sin(a) * dd];
+        const [bx, by] = [cx + Math.cos(a) * gs * 0.15, cy + Math.sin(a) * gs * 0.15];
+        const hd = gs * 0.16;
+        ctx.lineWidth = 2.5 / z;
+        ctx.beginPath();
+        ctx.moveTo(ax, ay);
+        ctx.lineTo(bx, by);
+        ctx.lineTo(bx + Math.cos(a + 0.6) * hd, by + Math.sin(a + 0.6) * hd);
+        ctx.moveTo(bx, by);
+        ctx.lineTo(bx + Math.cos(a - 0.6) * hd, by + Math.sin(a - 0.6) * hd);
+        ctx.stroke();
+      }
+      ctx.restore();
     }
     // selo
     const b = badgeOf(t, gs, z);
-    ctx.globalAlpha = 1;
-    ctx.beginPath();
-    ctx.arc(b.x, b.y, b.r, 0, TAU);
-    ctx.fillStyle = '#12171b';
-    ctx.fill();
-    ctx.lineWidth = 2 / z;
-    ctx.strokeStyle = map.hoverTrap === t.id ? '#fff' : col;
-    ctx.stroke();
-    const ic = iconImage(t.armed ? inf.icon : 'lock-open', () => (map.dirty = true));
-    if (ic) ctx.drawImage(ic, b.x - b.r * 0.6, b.y - b.r * 0.6, b.r * 1.2, b.r * 1.2);
-    if (z > 0.35) {
-      const fs = 11 / z;
-      const label = t.name + (t.armed ? '' : ' (desarmada)');
-      ctx.font = `700 ${fs}px 'Roboto Condensed', Segoe UI, sans-serif`;
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'top';
-      const tw = ctx.measureText(label).width;
-      ctx.fillStyle = 'rgba(12,14,16,0.82)';
-      ctx.fillRect(cx - tw / 2 - 4 / z, y + h + 3 / z, tw + 8 / z, fs * 1.35);
-      ctx.fillStyle = t.armed ? '#fff' : '#aab2b8';
-      ctx.fillText(label, cx, y + h + 4 / z);
+    if (onScreen(b.x, b.y, b.x, b.y, 14 * d)) {
+      const ring = map.hoverTrap === t.id ? '#fff' : col;
+      const name = t.armed ? inf.icon : 'lock-open';
+      const ic = iconImage(name, () => (artVer++, (map.dirty = true)));
+      if (ic) blit(ctx, badgeMark(name, ic, col, ring, d), b.x * k + m.e - 13 * d, b.y * k + m.f - 13 * d);
+      else {
+        // o ícone ainda está carregando
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(b.x, b.y, b.r, 0, TAU);
+        ctx.fillStyle = '#12171b';
+        ctx.fill();
+        ctx.lineWidth = 2 / z;
+        ctx.strokeStyle = ring;
+        ctx.stroke();
+        ctx.restore();
+      }
     }
-    ctx.restore();
+    if (z > 0.35) {
+      const ly = (y + h) * k + m.f + 3 * d;
+      const lx = cx * k + m.e;
+      if (ly > -16 * d && ly < H && lx > -400 * d && lx < W + 400 * d) {
+        const im = labelMark(map, t.name + (t.armed ? '' : ' (desarmada)'), t.armed, d);
+        blit(ctx, im, lx - im.width / 2, ly);
+      }
+    }
   }
 }
 export function trapAt(map, w, badgeOnly = true) {

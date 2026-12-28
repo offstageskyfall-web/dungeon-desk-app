@@ -1241,35 +1241,46 @@ export function createDice3D(mapEl) {
     const fill = new THREE.DirectionalLight(0xffe8d0, 0.35);
     fill.position.set(0.9, -0.5, 0.7);
     scene.add(fill);
-    // compila os shaders já (a primeira rolagem não engasga)
-    try {
-      fit();
-      const warm = [4, 6, 8, 10, 12, 20].map((s, k) => makeDie(s, { c1: '#8b2b1f', c2: '#1b1b1f' }, null, false, skinById(['sua-cor', 'ouro', 'rubi', 'perola-violeta', 'espaco', 'roxo-turquesa'][k])));
-      // os dados da própria pessoa (cor e tema dela): já deixa prontas as texturas dos números que ela vai ver
-      const mine = { c1: getDiceColor(), c2: getDiceColor2() };
-      const mySkin = skinById(getDiceSkin());
-      [4, 6, 8, 10, 12, 20].forEach((s) => warm.push(makeDie(s, mine, null, false, mySkin), makeDie(s, mine, null, true, mySkin)));
-      warm.push(makeDie(10, mine, 'tens', false, mySkin), makeDie(10, mine, 'units', false, mySkin));
-      const sh = new THREE.Mesh(unitPlane, new THREE.MeshBasicMaterial({ map: shadowTexture(), transparent: true, depthWrite: false, opacity: 0.5 }));
-      sh.position.z = 0.6;
-      sh.scale.setScalar(SIZE * 2);
-      warm.push(sh);
-      warm.forEach((d, i) => {
-        if (d !== sh) {
-          d.scale.setScalar(SIZE);
-          d.position.set(((i % 8) - 3.5) * SIZE * 2.2, (Math.floor(i / 8) - 1) * SIZE * 2.2, SIZE);
-        }
-        scene.add(d);
-      });
-      renderer.compile(scene, camera);
-      // desenha um quadro escondido: envia as texturas para a placa de vídeo (compile() só monta os shaders)
-      renderer.render(scene, camera);
-      // tira da cena, mas não descarta os materiais: descartar apagava os shaders recém-compilados
-      // (a 1ª rolagem compilava tudo de novo e o WebGL reclamava de "Program object expected")
-      warm.forEach((d) => scene.remove(d));
-      warmKeep = warm;
-    } catch {}
+    fit();
     return true;
+  }
+  // Deixa os dados prontos na placa de vídeo antes da primeira rolagem, um por vez e com folga entre eles:
+  // tudo de uma vez congelava a tela por cerca de um segundo logo que a mesa abria.
+  async function warmDice() {
+    const breath = () => new Promise((r) => idle(r, { timeout: 1500 }));
+    // os dados da própria pessoa (cor e tema dela) vêm primeiro: são os que ela vai ver
+    const mine = { c1: getDiceColor(), c2: getDiceColor2() };
+    const mySkin = skinById(getDiceSkin());
+    const make = [];
+    [20, 6, 8, 4, 12, 10].forEach((s) => make.push(() => makeDie(s, mine, null, false, mySkin), () => makeDie(s, mine, null, true, mySkin)));
+    make.push(() => makeDie(10, mine, 'tens', false, mySkin), () => makeDie(10, mine, 'units', false, mySkin));
+    make.push(() => {
+      const sh = new THREE.Mesh(unitPlane, new THREE.MeshBasicMaterial({ map: shadowTexture(), transparent: true, depthWrite: false, opacity: 0.5 }));
+      sh.scale.setScalar(SIZE * 2);
+      return sh;
+    });
+    [4, 6, 8, 10, 12, 20].forEach((s, k) => make.push(() => makeDie(s, { c1: '#8b2b1f', c2: '#1b1b1f' }, null, false, skinById(['sua-cor', 'ouro', 'rubi', 'perola-violeta', 'espaco', 'roxo-turquesa'][k]))));
+    // os materiais não são descartados: descartar apagava os shaders recém-compilados
+    // (a 1ª rolagem compilava tudo de novo e o WebGL reclamava de "Program object expected")
+    warmKeep = [];
+    for (const f of make) {
+      await breath();
+      // rolagem em andamento: ela tem a vez
+      while (running || pending || active.length) await new Promise((r) => setTimeout(r, 1000));
+      try {
+        const d = f();
+        if (d.scale.x === 1) d.scale.setScalar(SIZE);
+        d.position.set(0, 0, SIZE);
+        warmKeep.push(d);
+        await renderer.compileAsync(d, camera, scene);
+        await breath();
+        if (running || pending || active.length || renderer.domElement.style.display !== 'none') continue;
+        // desenha um quadro escondido: envia as texturas para a placa de vídeo (compilar só monta os shaders)
+        scene.add(d);
+        renderer.render(scene, camera);
+        scene.remove(d);
+      } catch {}
+    }
   }
   function fit() {
     buildBox();
@@ -1295,7 +1306,9 @@ export function createDice3D(mapEl) {
       if (warmTries++ < 120) setTimeout(() => idle(prewarm), 1000);
       return;
     }
-    if (init() && !running) renderer.domElement.style.display = 'none';
+    if (!init()) return;
+    if (!running) renderer.domElement.style.display = 'none';
+    warmDice();
   };
   idle(() =>
     loadPhysics().then((C) => {

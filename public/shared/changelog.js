@@ -2,6 +2,14 @@
 // Mais recente primeiro. Cada item é uma frase curta sobre o que mudou.
 export const CHANGELOG = [
   {
+    version: '0.1.101',
+    date: '2026-12-28',
+    items: [
+      'Mapas com muitas armadilhas ficaram bem mais leves: arrastar o mapa, dar zoom e mover tokens continuam fluidos mesmo com 200 armadilhas na cena. Vale para o Mestre e para os jogadores.',
+      'A mesa abre sem a travada de cerca de um segundo: os dados 3D agora são preparados aos poucos, em segundo plano.'
+    ]
+  },
+  {
     version: '0.1.100',
     date: '2026-12-27',
     items: [
