@@ -1,8 +1,24 @@
+<div align="center">
+
+<img src="public/icon.svg" width="88" alt="Logo do Dungeon Desk">
+
 # Dungeon Desk
 
-Gerenciador de campanhas de RPG, compatível com a quinta edição, com mesa virtual, chat de texto e voz com áudio espacial, para Windows. Gratuito.
+**Código-fonte da mesa virtual para quem conta histórias.**
 
-**Quer só usar?** Baixe o instalador em [Releases](https://github.com/offstageskyfall-web/dungeon-desk-releases/releases/latest). Este repositório é o código-fonte.
+Mapas com visão por personagem, fichas, combate, dados 3D, voz e música em um só app para Windows.<br>
+Gratuito, sob a GPL v3 e compatível com a quinta edição.
+
+[![Baixar para Windows](https://img.shields.io/badge/Baixar_para_Windows-e30613?style=for-the-badge)](https://github.com/offstageskyfall-web/dungeon-desk-releases/releases/latest)
+[![Conhecer o app](https://img.shields.io/badge/Conhecer_o_app-22282e?style=for-the-badge)](https://github.com/offstageskyfall-web/dungeon-desk-releases)
+
+<img src="https://raw.githubusercontent.com/offstageskyfall-web/dungeon-desk-releases/main/imagens/mesa-do-mestre.webp" alt="Tela do Mestre: mapa da gruta com os personagens, ordem de iniciativa e rolagens ao lado">
+
+<sub>Créditos da arte na [página do app](https://github.com/offstageskyfall-web/dungeon-desk-releases#créditos).</sub>
+
+</div>
+
+**Quer só usar?** Baixe o instalador pelo botão acima. Esta página é para quem quer rodar, estudar ou mudar o código.
 
 ## Rodar
 
